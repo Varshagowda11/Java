@@ -2454,3 +2454,152 @@ You have now covered all 8 categories of Java operators:
 * `instanceof` Operator
 
 Next topic: Control Statements in Java – revision and practice programs.
+### 9\. Jump Statements in Java
+
+Definition: Jump statements are used to change the normal flow of program execution. They transfer control from one part of the program to another.
+
+Java has three main jump statements:
+
+* `break`
+
+* `continue`
+
+* `return`
+
+### 1\. break Statement
+
+Definition: The `break` statement is used to terminate a loop or switch statement immediately.
+
+### Example Program
+
+```java
+public class BreakDemo {
+    public static void main(String[] args) {
+
+        for (int i = 1; i <= 5; i++) {
+
+            if (i == 3) {
+                break;
+            }
+
+            System.out.println(i);
+        }
+    }
+}
+```
+
+Output:
+
+```text
+1
+2
+```
+
+Explanation: When `i` becomes 3, the `break` statement terminates the loop.
+
+### 2\. continue Statement
+
+Definition: The `continue` statement is used to skip the current iteration and move to the next iteration of the loop.
+
+### Example Program
+
+```java
+public class ContinueDemo {
+    public static void main(String[] args) {
+
+        for (int i = 1; i <= 5; i++) {
+
+            if (i == 3) {
+                continue;
+            }
+
+            System.out.println(i);
+        }
+    }
+}
+```
+
+Output:
+
+```text
+1
+2
+4
+5
+```
+
+Explanation: When `i` becomes 3, that iteration is skipped. The loop continues with 4.
+
+### 3\. return Statement
+
+Definition: The `return` statement is used to exit from a method. It can also return a value to the calling method.
+
+### Example 1: Without Return Value
+
+```java
+public class ReturnDemo {
+
+    static void display() {
+        System.out.println("Hello Java");
+        return;
+    }
+
+    public static void main(String[] args) {
+        display();
+        System.out.println("End");
+    }
+}
+```
+
+Output:
+
+```text
+Hello Java
+End
+```
+
+### Example 2: With Return Value
+
+```java
+public class ReturnDemo {
+
+    static int add(int a, int b) {
+        return a + b;
+    }
+
+    public static void main(String[] args) {
+
+        int result = add(10, 20);
+
+        System.out.println(result);
+    }
+}
+```
+
+Output:
+
+```text
+30
+```
+
+### Difference Between break, continue and return
+
+| Statement | Purpose                          |
+| --------- | -------------------------------- |
+| break     | Terminates the loop or switch    |
+| continue  | Skips the current loop iteration |
+| return    | Exits the current method         |
+
+### Important Interview Questions
+
+* What is a break statement?
+
+* What is the difference between break and continue?
+
+* Can we use break inside a switch?
+
+* What is the purpose of return?
+
+* Can a method return a value?
+
+Next topic: Methods in Java.
