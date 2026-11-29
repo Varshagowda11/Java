@@ -1699,3 +1699,149 @@ class AbundantNumber
 | 60  | 12     | Abundant Number |
 
 Small correction for program 59: The `count` variable is unnecessary; the square-root check alone is sufficient.
+### Java String Programs 21–24
+
+### 21\. Replace a Character in a String
+
+```java
+import java.util.Scanner;
+
+class ReplaceCharacter
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter a String:");
+        String s = sc.nextLine();
+
+        System.out.println("Enter Character to Replace:");
+        char old = sc.next().charAt(0);
+
+        System.out.println("Enter New Character:");
+        char newch = sc.next().charAt(0);
+
+        String result = s.replace(old, newch);
+
+        System.out.println("Result = " + result);
+    }
+}
+```
+
+Example:
+
+Input: `Java`
+
+Old character: `a`
+
+New character: `o`
+
+Output: `Jovo`
+
+### 22\. Remove a Particular Character from a String
+
+```java
+import java.util.Scanner;
+
+class RemoveCharacter
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter a String:");
+        String s = sc.nextLine();
+
+        System.out.println("Enter Character to Remove:");
+        char ch = sc.next().charAt(0);
+
+        String result = "";
+
+        for(int i = 0; i < s.length(); i++)
+        {
+            if(s.charAt(i) != ch)
+            {
+                result = result + s.charAt(i);
+            }
+        }
+
+        System.out.println("Result = " + result);
+    }
+}
+```
+
+Example:
+
+Input: `banana`
+
+Character: `a`
+
+Output: `bnn`
+
+### 23\. Check Whether a String Starts with a Particular Character
+
+```java
+import java.util.Scanner;
+
+class StartsWith
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter a String:");
+        String s = sc.nextLine();
+
+        System.out.println("Enter Character:");
+        char ch = sc.next().charAt(0);
+
+        if(s.length() > 0 && s.charAt(0) == ch)
+            System.out.println("String Starts With " + ch);
+        else
+            System.out.println("String Does Not Start With " + ch);
+    }
+}
+```
+
+Example:
+
+Input: `Java`
+
+Character: `J`
+
+Output: `String Starts With J`
+
+### 24\. Check Whether a String Ends with a Particular Character
+
+```java
+import java.util.Scanner;
+
+class EndsWith
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter a String:");
+        String s = sc.nextLine();
+
+        System.out.println("Enter Character:");
+        char ch = sc.next().charAt(0);
+
+        if(s.length() > 0 && s.charAt(s.length()-1) == ch)
+            System.out.println("String Ends With " + ch);
+        else
+            System.out.println("String Does Not End With " + ch);
+    }
+}
+```
+
+Example:
+
+Input: `Java`
+
+Character: `a`
+
+Output: `String Ends With a`
+
+Next: String Programs 25–28.
