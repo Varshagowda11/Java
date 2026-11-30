@@ -1845,3 +1845,197 @@ Character: `a`
 Output: `String Ends With a`
 
 Next: String Programs 25–28.
+
+### Java String Programs 25–28
+
+### 25\. Compare Two Strings Without Using equals()
+
+```java
+import java.util.Scanner;
+
+class CompareStrings
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter First String:");
+        String s1 = sc.nextLine();
+
+        System.out.println("Enter Second String:");
+        String s2 = sc.nextLine();
+
+        if(s1.length() == s2.length())
+        {
+            int count = 0;
+
+            for(int i = 0; i < s1.length(); i++)
+            {
+                if(s1.charAt(i) == s2.charAt(i))
+                    count++;
+            }
+
+            if(count == s1.length())
+                System.out.println("Strings are Equal");
+            else
+                System.out.println("Strings are Not Equal");
+        }
+        else
+        {
+            System.out.println("Strings are Not Equal");
+        }
+    }
+}
+```
+
+Example: `Java` and `Java` → Strings are Equal.
+
+### 26\. Find the ASCII Value of Each Character
+
+```java
+import java.util.Scanner;
+
+class ASCIIValue
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter a String:");
+        String s = sc.nextLine();
+
+        for(int i = 0; i < s.length(); i++)
+        {
+            char ch = s.charAt(i);
+
+            System.out.println(ch + " = " + (int)ch);
+        }
+    }
+}
+```
+
+Example:
+
+Input: `ABC`
+
+Output:
+
+```text
+A = 65
+B = 66
+C = 67
+```
+
+### 27\. Find the Maximum Occurring Character
+
+```java
+import java.util.Scanner;
+
+class MaximumOccurrence
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter a String:");
+        String s = sc.nextLine();
+
+        char maxChar = ' ';
+        int max = 0;
+
+        for(int i = 0; i < s.length(); i++)
+        {
+            int count = 0;
+
+            for(int j = 0; j < s.length(); j++)
+            {
+                if(s.charAt(i) == s.charAt(j))
+                    count++;
+            }
+
+            if(count > max)
+            {
+                max = count;
+                maxChar = s.charAt(i);
+            }
+        }
+
+        System.out.println("Maximum Occurring Character = " + maxChar);
+        System.out.println("Frequency = " + max);
+    }
+}
+```
+
+Example: Input: `programming`
+
+Output:
+
+```text
+Maximum Occurring Character = r
+Frequency = 2
+```
+
+### 28\. Find the Minimum Occurring Character
+
+```java
+import java.util.Scanner;
+
+class MinimumOccurrence
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter a String:");
+        String s = sc.nextLine();
+
+        char minChar = ' ';
+        int min = s.length();
+
+        for(int i = 0; i < s.length(); i++)
+        {
+            boolean found = false;
+
+            for(int k = 0; k < i; k++)
+            {
+                if(s.charAt(i) == s.charAt(k))
+                {
+                    found = true;
+                    break;
+                }
+            }
+
+            if(!found)
+            {
+                int count = 0;
+
+                for(int j = 0; j < s.length(); j++)
+                {
+                    if(s.charAt(i) == s.charAt(j))
+                        count++;
+                }
+
+                if(count < min)
+                {
+                    min = count;
+                    minChar = s.charAt(i);
+                }
+            }
+        }
+
+        System.out.println("Minimum Occurring Character = " + minChar);
+        System.out.println("Frequency = " + min);
+    }
+}
+```
+
+Example: Input: `programming`
+
+Output:
+
+```text
+Minimum Occurring Character = p
+Frequency = 1
+```
+
+Next: String Programs 29–32.
