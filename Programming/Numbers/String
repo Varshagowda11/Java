@@ -708,3 +708,151 @@ Output: `Easy is Java`
 | 20  | Reverse word order | split()      |
 
 Next numbers: 21–24.
+
+### Java String Programs 29–32
+
+### 29\. Check Whether a String Contains a Particular Word
+
+```java
+import java.util.Scanner;
+
+class ContainsWord
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter a String:");
+        String s = sc.nextLine();
+
+        System.out.println("Enter a Word:");
+        String word = sc.nextLine();
+
+        if(s.contains(word))
+            System.out.println("Word Found");
+        else
+            System.out.println("Word Not Found");
+    }
+}
+```
+
+Example:
+
+Input: `Java is easy`
+
+Word: `easy`
+
+Output: `Word Found`
+
+### 30\. Remove All Vowels from a String
+
+```java
+import java.util.Scanner;
+
+class RemoveVowels
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter a String:");
+        String s = sc.nextLine();
+
+        String result = "";
+
+        for(int i = 0; i < s.length(); i++)
+        {
+            char ch = s.charAt(i);
+
+            if(ch != 'a' && ch != 'e' && ch != 'i' &&
+               ch != 'o' && ch != 'u' && ch != 'A' &&
+               ch != 'E' && ch != 'I' && ch != 'O' && ch != 'U')
+            {
+                result = result + ch;
+            }
+        }
+
+        System.out.println("After Removing Vowels = " + result);
+    }
+}
+```
+
+Example:
+
+Input: `Programming`
+
+Output: `Prgrmmng`
+
+### 31\. Count the Number of Spaces in a String
+
+```java
+import java.util.Scanner;
+
+class CountSpaces
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter a String:");
+        String s = sc.nextLine();
+
+        int count = 0;
+
+        for(int i = 0; i < s.length(); i++)
+        {
+            if(s.charAt(i) == ' ')
+                count++;
+        }
+
+        System.out.println("Number of Spaces = " + count);
+    }
+}
+```
+
+Example:
+
+Input: `Java is very easy`
+
+Output: `3`
+
+### 32\. Toggle Each Character's Case
+
+```java
+import java.util.Scanner;
+
+class ToggleCase
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter a String:");
+        String s = sc.nextLine();
+
+        String result = "";
+
+        for(int i = 0; i < s.length(); i++)
+        {
+            char ch = s.charAt(i);
+
+            if(ch >= 'A' && ch <= 'Z')
+                result = result + Character.toLowerCase(ch);
+            else if(ch >= 'a' && ch <= 'z')
+                result = result + Character.toUpperCase(ch);
+            else
+                result = result + ch;
+        }
+
+        System.out.println("Toggle Case = " + result);
+    }
+}
+```
+
+Example:
+
+Input: `Java Programming`
+
+Output: `jAVA pROGRAMMING`
+
+Next: String Programs 33–36.
