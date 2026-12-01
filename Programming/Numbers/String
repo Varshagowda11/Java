@@ -856,3 +856,157 @@ Input: `Java Programming`
 Output: `jAVA pROGRAMMING`
 
 Next: String Programs 33–36.
+
+### Java String Programs 33–36
+
+### 33\. Check Whether Two Strings Are Rotations of Each Other
+
+```java
+import java.util.Scanner;
+
+class StringRotation
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter First String:");
+        String s1 = sc.nextLine();
+
+        System.out.println("Enter Second String:");
+        String s2 = sc.nextLine();
+
+        if(s1.length() == s2.length() &&
+           (s1 + s1).contains(s2))
+            System.out.println("Strings are Rotations");
+        else
+            System.out.println("Strings are Not Rotations");
+    }
+}
+```
+
+Example:
+
+Input:
+
+```text
+abcd
+cdab
+```
+
+Output: `Strings are Rotations`
+
+### 34\. Remove Extra Spaces from a String
+
+```java
+import java.util.Scanner;
+
+class RemoveExtraSpaces
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter a String:");
+        String s = sc.nextLine();
+
+        String result = s.trim().replaceAll("\\s+", " ");
+
+        System.out.println(result);
+    }
+}
+```
+
+Example:
+
+Input: `Java is very easy`
+
+Output: `Java is very easy`
+
+### 35\. Find the Common Characters Between Two Strings
+
+```java
+import java.util.Scanner;
+
+class CommonCharacters
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter First String:");
+        String s1 = sc.nextLine();
+
+        System.out.println("Enter Second String:");
+        String s2 = sc.nextLine();
+
+        String result = "";
+
+        for(int i = 0; i < s1.length(); i++)
+        {
+            char ch = s1.charAt(i);
+
+            if(s2.indexOf(ch) != -1 && result.indexOf(ch) == -1)
+            {
+                result = result + ch;
+            }
+        }
+
+        System.out.println("Common Characters = " + result);
+    }
+}
+```
+
+Example:
+
+Input:
+
+```text
+program
+grammar
+```
+
+Output: `Common Characters = gram`
+
+### 36\. Check Whether a String Is a Pangram
+
+A pangram is a sentence containing all 26 English alphabets at least once.
+
+```java
+import java.util.Scanner;
+
+class Pangram
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter a String:");
+        String s = sc.nextLine().toLowerCase();
+
+        boolean flag = true;
+
+        for(char ch = 'a'; ch <= 'z'; ch++)
+        {
+            if(s.indexOf(ch) == -1)
+            {
+                flag = false;
+                break;
+            }
+        }
+
+        if(flag)
+            System.out.println("Pangram");
+        else
+            System.out.println("Not Pangram");
+    }
+}
+```
+
+Example:
+
+Input: `The quick brown fox jumps over the lazy dog`
+
+Output: `Pangram`
+
+Next: String Programs 37–40.
