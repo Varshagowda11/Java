@@ -2603,3 +2603,186 @@ Output:
 * Can a method return a value?
 
 Next topic: Methods in Java.
+
+### 10\. Methods in Java
+
+Definition: A method is a block of code that performs a specific task. We can call a method whenever we need to execute that task.
+
+Methods help us to:
+
+* Reuse code.
+
+* Reduce code duplication.
+
+* Make programs easier to understand.
+
+* Divide large programs into smaller parts.
+
+### 1\. Syntax of a Method
+
+```java
+returnType methodName(parameters) {
+    // statements
+    return value;
+}
+```
+
+Explanation:
+
+* `returnType`: Specifies what type of value the method returns.
+
+* `methodName`: Name of the method.
+
+* `parameters`: Inputs given to the method.
+
+* `return`: Sends a value back to the calling method.
+
+### 2\. Types of Methods
+
+Methods are commonly classified into four types based on parameters and return values.
+
+### Type 1: No Parameters and No Return Value
+
+A method that does not accept any input and does not return any value.
+
+```java
+public class Demo {
+
+    static void display() {
+        System.out.println("Hello Java");
+    }
+
+    public static void main(String[] args) {
+        display();
+    }
+}
+```
+
+Output:
+
+```text
+Hello Java
+```
+
+### Type 2: Parameters and No Return Value
+
+A method that accepts input but does not return any value.
+
+```java
+public class Demo {
+
+    static void add(int a, int b) {
+        int sum = a + b;
+        System.out.println(sum);
+    }
+
+    public static void main(String[] args) {
+        add(10, 20);
+    }
+}
+```
+
+Output:
+
+```text
+30
+```
+
+Here, `a` and `b` are parameters, while `10` and `20` are arguments.
+
+### Type 3: No Parameters but Return Value
+
+A method that does not accept input but returns a value.
+
+```java
+public class Demo {
+
+    static int getNumber() {
+        return 100;
+    }
+
+    public static void main(String[] args) {
+        int result = getNumber();
+        System.out.println(result);
+    }
+}
+```
+
+Output:
+
+```text
+100
+```
+
+### Type 4: Parameters and Return Value
+
+A method that accepts input and returns a value.
+
+```java
+public class Demo {
+
+    static int add(int a, int b) {
+        return a + b;
+    }
+
+    public static void main(String[] args) {
+        int result = add(10, 20);
+        System.out.println(result);
+    }
+}
+```
+
+Output:
+
+```text
+30
+```
+
+### 3\. Important Terms
+
+| Term               | Meaning                                    |
+| ------------------ | ------------------------------------------ |
+| Method declaration | Defining a method                          |
+| Method calling     | Executing a method                         |
+| Parameters         | Variables in the method definition         |
+| Arguments          | Actual values passed during method calling |
+| Return type        | Type of value returned by a method         |
+
+### 4\. Types of Methods Based on Definition
+
+1\. Predefined methods: Methods already provided by Java.
+
+Example:
+
+```java
+System.out.println("Hello");
+Math.max(10, 20);
+```
+
+2\. User-defined methods: Methods created by the programmer.
+
+Example:
+
+```java
+static void display() {
+    System.out.println("Welcome");
+}
+```
+
+### 5\. Important Interview Questions
+
+* What is a method in Java?
+
+* Why do we use methods?
+
+* What is the difference between parameters and arguments?
+
+* What is a return type?
+
+* What is the difference between predefined and user-defined methods?
+
+* Can a method return multiple values directly?
+
+Remember: `void` means the method does not return a value.
+
+Next topic: Method Overloading in Java.
