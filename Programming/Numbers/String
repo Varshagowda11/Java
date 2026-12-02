@@ -1010,3 +1010,141 @@ Input: `The quick brown fox jumps over the lazy dog`
 Output: `Pangram`
 
 Next: String Programs 37–40.
+
+### Java String Programs 37–40
+
+### 37\. Check Whether a String Contains Only Alphabets
+
+```java
+import java.util.Scanner;
+
+class OnlyAlphabets
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter a String:");
+        String s = sc.nextLine();
+
+        boolean flag = true;
+
+        for(int i = 0; i < s.length(); i++)
+        {
+            char ch = s.charAt(i);
+
+            if(!((ch >= 'A' && ch <= 'Z') ||
+                 (ch >= 'a' && ch <= 'z')))
+            {
+                flag = false;
+                break;
+            }
+        }
+
+        if(flag && !s.isEmpty())
+            System.out.println("Only Alphabets");
+        else
+            System.out.println("Not Only Alphabets");
+    }
+}
+```
+
+Example: Input: `Java` → Output: `Only Alphabets`
+
+### 38\. Find the Difference Between the ASCII Values of First and Last Characters
+
+```java
+import java.util.Scanner;
+
+class ASCII Difference
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter a String:");
+        String s = sc.nextLine();
+
+        int first = s.charAt(0);
+        int last = s.charAt(s.length()-1);
+
+        int diff = last - first;
+
+        System.out.println("Difference = " + diff);
+    }
+}
+```
+
+Example: Input: `Java`
+
+Output: `32`
+
+### 39\. Sort Characters of a String Alphabetically
+
+```java
+import java.util.Scanner;
+import java.util.Arrays;
+
+class SortString
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter a String:");
+        String s = sc.nextLine();
+
+        char ch[] = s.toCharArray();
+
+        Arrays.sort(ch);
+
+        String result = new String(ch);
+
+        System.out.println("Sorted String = " + result);
+    }
+}
+```
+
+Example: Input: `java`
+
+Output: `aajv`
+
+### 40\. Check Whether Two Strings Are Equal Ignoring Case
+
+```java
+import java.util.Scanner;
+
+class IgnoreCase
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter First String:");
+        String s1 = sc.nextLine();
+
+        System.out.println("Enter Second String:");
+        String s2 = sc.nextLine();
+
+        if(s1.equalsIgnoreCase(s2))
+            System.out.println("Strings are Equal");
+        else
+            System.out.println("Strings are Not Equal");
+    }
+}
+```
+
+Example:
+
+Input:
+
+```text
+JAVA
+java
+```
+
+Output: `Strings are Equal`
+
+Important: In program 38, use `class ASCIIDifference` (without a space) as the Java class name. Also, make sure the input is not empty before accessing its first and last characters.
+
+Next: String Programs 41–44.
