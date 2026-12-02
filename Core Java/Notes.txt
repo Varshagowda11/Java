@@ -2786,3 +2786,178 @@ static void display() {
 Remember: `void` means the method does not return a value.
 
 Next topic: Method Overloading in Java.
+
+### 11\. Method Overloading in Java
+
+Definition: Method overloading means creating multiple methods with the same name but with different parameters in the same class.
+
+It is an example of compile-time polymorphism.
+
+### Why do we use Method Overloading?
+
+* To perform similar operations using the same method name.
+
+* To improve code readability.
+
+* To avoid creating different method names for similar tasks.
+
+### 1\. Method Overloading by Number of Parameters
+
+The method name is the same, but the number of parameters is different.
+
+### Example Program
+
+```java
+public class Demo {
+
+    static void add(int a, int b) {
+        System.out.println(a + b);
+    }
+
+    static void add(int a, int b, int c) {
+        System.out.println(a + b + c);
+    }
+
+    public static void main(String[] args) {
+
+        add(10, 20);
+        add(10, 20, 30);
+    }
+}
+```
+
+Output:
+
+```text
+30
+60
+```
+
+Explanation:
+
+* First method accepts 2 parameters.
+
+* Second method accepts 3 parameters.
+
+* Java selects the method based on the arguments passed.
+
+### 2\. Method Overloading by Data Type
+
+The method name and number of parameters are the same, but the data types are different.
+
+### Example Program
+
+```java
+public class Demo {
+
+    static void display(int a) {
+        System.out.println(a);
+    }
+
+    static void display(String a) {
+        System.out.println(a);
+    }
+
+    public static void main(String[] args) {
+
+        display(100);
+        display("Java");
+    }
+}
+```
+
+Output:
+
+```text
+100
+Java
+```
+
+### 3\. Method Overloading by Order of Parameters
+
+The number of parameters is the same, but their order or data types are different.
+
+### Example Program
+
+```java
+public class Demo {
+
+    static void display(int a, String b) {
+        System.out.println(a + " " + b);
+    }
+
+    static void display(String a, int b) {
+        System.out.println(a + " " + b);
+    }
+
+    public static void main(String[] args) {
+
+        display(10, "Java");
+        display("Hello", 20);
+    }
+}
+```
+
+Output:
+
+```text
+10 Java
+Hello 20
+```
+
+### 4\. Important Rule
+
+Can we overload methods by changing only the return type?
+
+No. Changing only the return type is not sufficient for method overloading.
+
+Example:
+
+```java
+int add(int a, int b) {
+    return a + b;
+}
+
+double add(int a, int b) {
+    return a + b;
+}
+```
+
+This produces a compilation error because both methods have the same name and parameter list.
+
+### 5\. Real-World Example
+
+Think about a calculator. We use the same operation name `add()` for different numbers of inputs.
+
+```java
+add(10, 20);
+add(10, 20, 30);
+add(5, 10, 15, 20);
+```
+
+The method name remains the same, but the parameters change.
+
+### 6\. Method Overloading vs Method Overriding
+
+| Method Overloading        | Method Overriding    |
+| ------------------------- | -------------------- |
+| Same method name          | Same method name     |
+| Different parameters      | Same parameters      |
+| Usually in the same class | Requires inheritance |
+| Compile-time polymorphism | Runtime polymorphism |
+
+### 7\. Interview Questions
+
+* What is method overloading?
+
+* Why is method overloading called compile-time polymorphism?
+
+* Can we overload a static method? Yes.
+
+* Can we overload the main method? Yes.
+
+* Can we overload methods by changing only the return type? No.
+
+* Can constructors be overloaded? Yes.
+
+Next topic: Constructors in Java.
