@@ -2961,3 +2961,214 @@ The method name remains the same, but the parameters change.
 * Can constructors be overloaded? Yes.
 
 Next topic: Constructors in Java.
+
+### 12\. Constructors in Java
+
+Definition: A constructor is a special member of a class that is used to initialize objects.
+
+A constructor is automatically called when an object is created using the `new` keyword.
+
+### 1\. Rules of Constructors
+
+* Constructor name must be the same as the class name.
+
+* A constructor does not have a return type, not even `void`.
+
+* It is automatically called when an object is created.
+
+* Constructors can be overloaded.
+
+* Constructors cannot be inherited.
+
+### 2\. Types of Constructors
+
+Java constructors are commonly explained in three categories:
+
+* Default constructor
+
+* No-argument constructor
+
+* Parameterized constructor
+
+### 1\. Default Constructor
+
+Definition: If we do not write any constructor in a class, the Java compiler provides a default constructor automatically.
+
+Example:
+
+```java
+public class Student {
+
+    int id;
+    String name;
+
+    public static void main(String[] args) {
+
+        Student s = new Student();
+
+        System.out.println(s.id);
+        System.out.println(s.name);
+    }
+}
+```
+
+Output:
+
+```text
+0
+null
+```
+
+Explanation:
+
+* `new Student()` creates an object.
+
+* The compiler-provided default constructor initializes instance variables with their default values.
+
+* `int` gets `0`.
+
+* `String` gets `null`.
+
+Important: The compiler provides a default constructor only when we do not write any constructor ourselves.
+
+### 2\. No-Argument Constructor
+
+Definition: A constructor that is written by the programmer and does not accept any parameters is called a no-argument constructor.
+
+Example:
+
+```java
+public class Student {
+
+    Student() {
+        System.out.println("Student object created");
+    }
+
+    public static void main(String[] args) {
+
+        Student s = new Student();
+    }
+}
+```
+
+Output:
+
+```text
+Student object created
+```
+
+Explanation:
+
+* `Student()` is a no-argument constructor.
+
+* When the object is created, the constructor executes automatically.
+
+### 3\. Parameterized Constructor
+
+Definition: A constructor that accepts parameters to initialize an object with specific values is called a parameterized constructor.
+
+Example:
+
+```java
+public class Student {
+
+    int id;
+    String name;
+
+    Student(int i, String n) {
+        id = i;
+        name = n;
+    }
+
+    public static void main(String[] args) {
+
+        Student s = new Student(101, "Varsha");
+
+        System.out.println(s.id);
+        System.out.println(s.name);
+    }
+}
+```
+
+Output:
+
+```text
+101
+Varsha
+```
+
+Explanation:
+
+* `101` and `"Varsha"` are passed as arguments.
+
+* `i` and `n` receive those values.
+
+* The constructor initializes the object's variables.
+
+### 3\. Constructor Overloading
+
+Definition: Creating multiple constructors in the same class with different parameter lists is called constructor overloading.
+
+Example:
+
+```java
+public class Student {
+
+    Student() {
+        System.out.println("No arguments");
+    }
+
+    Student(int id) {
+        System.out.println("Student ID: " + id);
+    }
+
+    Student(int id, String name) {
+        System.out.println(id + " " + name);
+    }
+
+    public static void main(String[] args) {
+
+        Student s1 = new Student();
+        Student s2 = new Student(101);
+        Student s3 = new Student(102, "Varsha");
+    }
+}
+```
+
+Output:
+
+```text
+No arguments
+Student ID: 101
+102 Varsha
+```
+
+### 4\. Difference Between Constructor and Method
+
+| Constructor                                 | Method                                               |
+| ------------------------------------------- | ---------------------------------------------------- |
+| Initializes an object                       | Performs a specific task                             |
+| Same name as class                          | Can have any valid name                              |
+| No return type                              | Has a return type or void                            |
+| Called automatically during object creation | Called explicitly                                    |
+| Cannot be inherited                         | Can be inherited (subject to access and other rules) |
+
+### 5\. Important Interview Questions
+
+* What is a constructor in Java?
+
+* Why do we use constructors?
+
+* Can a constructor be overloaded? Yes.
+
+* Can a constructor have a return type? No.
+
+* Can a constructor be private? Yes.
+
+* Can a constructor be static? No.
+
+* Can a constructor be inherited? No.
+
+* What happens if we don't create a constructor? The compiler provides a default constructor.
+
+Next topic: `this` Keyword in Java.
