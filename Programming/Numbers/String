@@ -1148,3 +1148,154 @@ Output: `Strings are Equal`
 Important: In program 38, use `class ASCIIDifference` (without a space) as the Java class name. Also, make sure the input is not empty before accessing its first and last characters.
 
 Next: String Programs 41–44.
+
+## **Java String Programs 41–44**
+
+### **41. Find the Second Largest Character in a String**
+
+```
+import java.util.Scanner;
+
+class SecondLargestCharacter
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter a String:");
+        String s = sc.nextLine();
+
+        char largest = 0, second = 0;
+
+        for(int i = 0; i < s.length(); i++)
+        {
+            char ch = s.charAt(i);
+
+            if(ch > largest)
+            {
+                second = largest;
+                largest = ch;
+            }
+            else if(ch > second && ch != largest)
+            {
+                second = ch;
+            }
+        }
+
+        if(second == 0)
+            System.out.println("No Second Largest Character");
+        else
+            System.out.println("Second Largest Character = " + second);
+    }
+}
+```
+
+**Example:** Input: `program`
+
+Output: `r`
+
+### **42. Find the First Character of Every Word**
+
+```
+import java.util.Scanner;
+
+class FirstCharacter
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter a String:");
+        String s = sc.nextLine();
+
+        String words[] = s.trim().split("\\s+");
+
+        for(int i = 0; i < words.length; i++)
+        {
+            System.out.println(words[i].charAt(0));
+        }
+    }
+}
+```
+
+**Example:** Input: `Java is very easy`
+
+Output:
+
+```
+J
+i
+v
+e
+```
+
+### **43. Find the Last Character of Every Word**
+
+```
+import java.util.Scanner;
+
+class LastCharacter
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter a String:");
+        String s = sc.nextLine();
+
+        String words[] = s.trim().split("\\s+");
+
+        for(int i = 0; i < words.length; i++)
+        {
+            System.out.println(words[i].charAt(words[i].length()-1));
+        }
+    }
+}
+```
+
+**Example:** Input: `Java is very easy`
+
+Output:
+
+```
+a
+s
+y
+y
+```
+
+### **44. Capitalize the First Letter of Every Word**
+
+```
+import java.util.Scanner;
+
+class CapitalizeWords
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter a String:");
+        String s = sc.nextLine();
+
+        String words[] = s.toLowerCase().trim().split("\\s+");
+
+        String result = "";
+
+        for(int i = 0; i < words.length; i++)
+        {
+            result = result +
+                     Character.toUpperCase(words[i].charAt(0)) +
+                     words[i].substring(1) + " ";
+        }
+
+        System.out.println(result.trim());
+    }
+}
+```
+
+**Example:** Input: `java programming is easy`
+
+Output: `Java Programming Is Easy`
+
+**Next: String Programs 45–48.**
