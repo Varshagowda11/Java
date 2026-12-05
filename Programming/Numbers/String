@@ -1299,3 +1299,162 @@ class CapitalizeWords
 Output: `Java Programming Is Easy`
 
 **Next: String Programs 45–48.**
+
+### Java String Programs 45–48
+
+### 45\. Find the Longest Palindrome Substring
+
+```java
+import java.util.Scanner;
+
+class LongestPalindrome
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter a String:");
+        String s = sc.nextLine();
+
+        String longest = "";
+
+        for(int i = 0; i < s.length(); i++)
+        {
+            for(int j = i + 1; j <= s.length(); j++)
+            {
+                String sub = s.substring(i, j);
+                String rev = "";
+
+                for(int k = sub.length()-1; k >= 0; k--)
+                {
+                    rev = rev + sub.charAt(k);
+                }
+
+                if(sub.equals(rev) && sub.length() > longest.length())
+                {
+                    longest = sub;
+                }
+            }
+        }
+
+        System.out.println("Longest Palindrome = " + longest);
+    }
+}
+```
+
+Example: Input: `babad`
+
+Output: `bab`
+
+### 46\. Find All Substrings of a String
+
+```java
+import java.util.Scanner;
+
+class AllSubstrings
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter a String:");
+        String s = sc.nextLine();
+
+        for(int i = 0; i < s.length(); i++)
+        {
+            for(int j = i + 1; j <= s.length(); j++)
+            {
+                System.out.println(s.substring(i, j));
+            }
+        }
+    }
+}
+```
+
+Example: Input: `ABC`
+
+Output:
+
+```text
+A
+AB
+ABC
+B
+BC
+C
+```
+
+### 47\. Check Whether a String Is a Valid Number
+
+```java
+import java.util.Scanner;
+
+class ValidNumber
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter a String:");
+        String s = sc.nextLine();
+
+        try
+        {
+            Double.parseDouble(s);
+            System.out.println("Valid Number");
+        }
+        catch(NumberFormatException e)
+        {
+            System.out.println("Invalid Number");
+        }
+    }
+}
+```
+
+Example:
+
+* Input: `123.45` → Valid Number
+
+* Input: `Java123` → Invalid Number
+
+### 48\. Find the Longest Common Prefix
+
+```java
+import java.util.Scanner;
+
+class CommonPrefix
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter First String:");
+        String s1 = sc.nextLine();
+
+        System.out.println("Enter Second String:");
+        String s2 = sc.nextLine();
+
+        int i = 0;
+
+        while(i < s1.length() && i < s2.length() &&
+              s1.charAt(i) == s2.charAt(i))
+        {
+            i++;
+        }
+
+        String result = s1.substring(0, i);
+
+        System.out.println("Common Prefix = " + result);
+    }
+}
+```
+
+Example:
+
+* Input 1: `program`
+
+* Input 2: `progress`
+
+* Output: `pro`
+
+Next: String Programs 49–52.
