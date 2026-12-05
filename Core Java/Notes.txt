@@ -3172,3 +3172,178 @@ Student ID: 101
 * What happens if we don't create a constructor? The compiler provides a default constructor.
 
 Next topic: `this` Keyword in Java.
+### 13\. `this` Keyword in Java
+
+Definition: The `this` keyword in Java is a reference variable that refers to the current object of a class.
+
+It is mainly used to access the current object's variables, methods and constructors.
+
+### 1\. Using `this` to Refer to Instance Variables
+
+When local variables and instance variables have the same name, `this` is used to distinguish them.
+
+### Example Program
+
+```java
+public class Student {
+
+    int id;
+    String name;
+
+    Student(int id, String name) {
+        this.id = id;
+        this.name = name;
+    }
+
+    public static void main(String[] args) {
+
+        Student s = new Student(101, "Varsha");
+
+        System.out.println(s.id);
+        System.out.println(s.name);
+    }
+}
+```
+
+Output:
+
+```text
+101
+Varsha
+```
+
+Explanation:
+
+* `this.id` refers to the instance variable.
+
+* `id` refers to the constructor parameter.
+
+* `this.name` refers to the instance variable.
+
+* `name` refers to the constructor parameter.
+
+### 2\. Using `this` to Call a Current Class Method
+
+We can use `this` to call a method belonging to the current object.
+
+```java
+public class Demo {
+
+    void display() {
+        System.out.println("Hello Java");
+    }
+
+    void show() {
+        this.display();
+    }
+
+    public static void main(String[] args) {
+
+        Demo d = new Demo();
+        d.show();
+    }
+}
+```
+
+Output:
+
+```text
+Hello Java
+```
+
+### 3\. Using `this()` to Call a Constructor
+
+We can use `this()` to call another constructor in the same class.
+
+```java
+public class Student {
+
+    Student() {
+        this(101);
+        System.out.println("No argument constructor");
+    }
+
+    Student(int id) {
+        System.out.println("Student ID: " + id);
+    }
+
+    public static void main(String[] args) {
+
+        Student s = new Student();
+    }
+}
+```
+
+Output:
+
+```text
+Student ID: 101
+No argument constructor
+```
+
+Important: A `this()` constructor call must be the first statement inside a constructor.
+
+### 4\. Using `this` to Pass the Current Object as an Argument
+
+We can pass the current object as an argument to another method.
+
+```java
+public class Demo {
+
+    void display(Demo obj) {
+        System.out.println("Method called");
+    }
+
+    void show() {
+        display(this);
+    }
+
+    public static void main(String[] args) {
+
+        Demo d = new Demo();
+        d.show();
+    }
+}
+```
+
+Output:
+
+```text
+Method called
+```
+
+### 5\. Important Rules of `this`
+
+* `this` refers to the current object.
+
+* It cannot be used directly inside a static method because static methods do not belong to a particular object.
+
+* `this()` is used to call another constructor in the same class.
+
+* `this()` must be the first statement in a constructor.
+
+* `this` can access current object instance variables and methods.
+
+### 6\. Difference Between `this` and `this()`
+
+| this                                          | this()                                       |
+| --------------------------------------------- | -------------------------------------------- |
+| Refers to the current object                  | Calls another constructor                    |
+| Used to access instance variables and methods | Used for constructor chaining                |
+| Does not need to be the first statement       | Must be the first statement in a constructor |
+
+### 7\. Interview Questions
+
+* What is the `this` keyword?
+
+* Why do we use `this` in Java?
+
+* What is the difference between `this` and `this()`?
+
+* Can we use `this` inside a static method? No.
+
+* Can we call one constructor from another? Yes, using `this()`.
+
+* Can we use multiple `this()` calls in one constructor? No.
+
+Next topic: `static` Keyword in Java.
