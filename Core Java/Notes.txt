@@ -3347,3 +3347,174 @@ Method called
 * Can we use multiple `this()` calls in one constructor? No.
 
 Next topic: `static` Keyword in Java.
+
+
+# **14.&#x20;**`static`**&#x20;Keyword in Java**
+
+**Definition:** The `static` keyword in Java is used to create class-level variables, methods, blocks and nested classes.
+
+The main advantage of `static` is that we can access static members using the class name without creating an object.
+
+## **1. Static Variable**
+
+**Definition:** A variable declared using the `static` keyword is called a static variable.
+
+- It belongs to the class.
+- Only one shared copy exists for the class.
+- All objects share the same static variable.
+
+### **Example Program**
+
+```
+public class Student {
+
+    int id;
+    static String college = "DBIT";
+
+    Student(int i) {
+        id = i;
+    }
+
+    public static void main(String[] args) {
+
+        Student s1 = new Student(101);
+        Student s2 = new Student(102);
+
+        System.out.println(s1.id);
+        System.out.println(s2.id);
+
+        System.out.println(Student.college);
+    }
+}
+```
+
+**Output:**
+
+```
+101
+102
+DBIT
+```
+
+**Explanation:**
+
+- `id` is an instance variable. Each object has its own copy.
+- `college` is a static variable. Both objects share the same copy.
+
+## **2. Static Method**
+
+**Definition:** A method declared using the `static` keyword is called a static method.
+
+We can call a static method using the class name without creating an object.
+
+### **Example Program**
+
+```
+public class Demo {
+
+    static void display() {
+        System.out.println("Hello Java");
+    }
+
+    public static void main(String[] args) {
+
+        Demo.display();
+    }
+}
+```
+
+**Output:**
+
+```
+Hello Java
+```
+
+**Important points:**
+
+- Static methods belong to the class.
+- They can directly access static variables and static methods.
+- They cannot directly access instance variables or instance methods.
+- They cannot use `this` or `super`.
+
+## **3. Static Block**
+
+**Definition:** A block declared using the `static` keyword is called a static block.
+
+It executes automatically when the class is initialized, before the `main()` method in a typical standalone program.
+
+### **Example Program**
+
+```
+public class Demo {
+
+    static {
+        System.out.println("Static Block");
+    }
+
+    public static void main(String[] args) {
+
+        System.out.println("Main Method");
+    }
+}
+```
+
+**Output:**
+
+```
+Static Block
+Main Method
+```
+
+## **4. Static Nested Class**
+
+**Definition:** A nested class declared using the `static` keyword is called a static nested class.
+
+### **Example Program**
+
+```
+public class Outer {
+
+    static class Inner {
+
+        void display() {
+            System.out.println("Static Nested Class");
+        }
+    }
+
+    public static void main(String[] args) {
+
+        Outer.Inner obj = new Outer.Inner();
+
+        obj.display();
+    }
+}
+```
+
+**Output:**
+
+```
+Static Nested Class
+```
+
+## **5. Difference Between Static and Non-Static**
+
+| Static                             | Non-Static                                           |
+| ---------------------------------- | ---------------------------------------------------- |
+| Belongs to class                   | Belongs to object                                    |
+| One shared copy of a static field  | Each object has its own instance field               |
+| Can access static members directly | Can access both static and instance members directly |
+| Can be accessed using class name   | Instance members need an object                      |
+| Cannot use `this`                  | Can use `this`                                       |
+
+## **6. Important Interview Questions**
+
+1. What is the static keyword in Java?
+2. What is a static variable?
+3. What is a static method?
+4. Can we access a static variable without creating an object? **Yes.**
+5. Can a static method access a non-static variable directly? **No.**
+6. Can we use `this` inside a static method? **No.**
+7. Can a constructor be static? **No.**
+8. When does a static block execute? **During class initialization.**
+
+**Next topic:&#x20;**`final`**&#x20;Keyword in Java.**
