@@ -1458,3 +1458,146 @@ Example:
 * Output: `pro`
 
 Next: String Programs 49–52.
+
+## **Java String Programs 49–52**
+
+### **49. Find the Longest Common Suffix**
+
+```
+import java.util.Scanner;
+
+class CommonSuffix
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter First String:");
+        String s1 = sc.nextLine();
+
+        System.out.println("Enter Second String:");
+        String s2 = sc.nextLine();
+
+        int i = 1;
+
+        while(i <= s1.length() && i <= s2.length() &&
+              s1.charAt(s1.length()-i) == s2.charAt(s2.length()-i))
+        {
+            i++;
+        }
+
+        String result = s1.substring(s1.length()-i+1);
+
+        System.out.println("Common Suffix = " + result);
+    }
+}
+```
+
+**Example:**
+
+- Input 1: `running`
+- Input 2: `jogging`
+- Output: `ing`
+
+### **50. Remove a Particular Word from a String**
+
+```
+import java.util.Scanner;
+
+class RemoveWord
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter a String:");
+        String s = sc.nextLine();
+
+        System.out.println("Enter Word to Remove:");
+        String word = sc.nextLine();
+
+        String result = s.replaceAll(
+            "\\b" + java.util.regex.Pattern.quote(word) + "\\b", ""
+        );
+
+        System.out.println("Result = " + result.trim().replaceAll("\\s+", " "));
+    }
+}
+```
+
+**Example:**
+
+- Input: `Java is very easy`
+- Word: `very`
+- Output: `Java is easy`
+
+### **51. Find the Number of Occurrences of a Word**
+
+```
+import java.util.Scanner;
+
+class WordOccurrence
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter a String:");
+        String s = sc.nextLine();
+
+        System.out.println("Enter Word:");
+        String word = sc.nextLine();
+
+        String words[] = s.split("\\s+");
+
+        int count = 0;
+
+        for(int i = 0; i < words.length; i++)
+        {
+            if(words[i].equals(word))
+                count++;
+        }
+
+        System.out.println("Word Occurrence = " + count);
+    }
+}
+```
+
+**Example:**
+
+- Input: `Java is easy and Java is powerful`
+- Word: `Java`
+- Output: `2`
+
+### **52. Check Whether a String Is a Substring of Another String**
+
+```
+import java.util.Scanner;
+
+class CheckSubstring
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter Main String:");
+        String s1 = sc.nextLine();
+
+        System.out.println("Enter Substring:");
+        String s2 = sc.nextLine();
+
+        if(s1.contains(s2))
+            System.out.println("Substring Found");
+        else
+            System.out.println("Substring Not Found");
+    }
+}
+```
+
+**Example:**
+
+- Main String: `Programming`
+- Substring: `gram`
+- Output: `Substring Found`
+
+**Next: String Programs 53–56.**
