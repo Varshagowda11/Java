@@ -3518,3 +3518,156 @@ Static Nested Class
 8. When does a static block execute? **During class initialization.**
 
 **Next topic:&#x20;**`final`**&#x20;Keyword in Java.**
+
+### 15\. `final` Keyword in Java
+
+Definition: The `final` keyword in Java is used to restrict or prevent changes.
+
+The `final` keyword can be used with:
+
+* Variables
+
+* Methods
+
+* Classes
+
+### 1\. Final Variable
+
+Definition: A variable declared using the `final` keyword cannot be reassigned after it has been initialized.
+
+### Example Program
+
+```java
+public class Demo {
+    public static void main(String[] args) {
+
+        final int a = 10;
+
+        System.out.println(a);
+
+        // a = 20; // Compilation error
+    }
+}
+```
+
+Output:
+
+```text
+10
+```
+
+Explanation:
+
+* `final int a = 10` declares a final variable.
+
+* We cannot assign another value to `a`.
+
+### 2\. Final Method
+
+Definition: A method declared using the `final` keyword cannot be overridden by a subclass.
+
+### Example Program
+
+```java
+class Parent {
+
+    final void display() {
+        System.out.println("Parent Class");
+    }
+}
+
+class Child extends Parent {
+
+    // Cannot override final method
+}
+
+public class Demo {
+    public static void main(String[] args) {
+
+        Child obj = new Child();
+        obj.display();
+    }
+}
+```
+
+Output:
+
+```text
+Parent Class
+```
+
+Explanation: The child class inherits the final method but cannot override it.
+
+### 3\. Final Class
+
+Definition: A class declared using the `final` keyword cannot be inherited by another class.
+
+### Example Program
+
+```java
+final class Parent {
+
+    void display() {
+        System.out.println("Hello Java");
+    }
+}
+
+// class Child extends Parent {
+// }
+
+public class Demo {
+    public static void main(String[] args) {
+
+        Parent obj = new Parent();
+        obj.display();
+    }
+}
+```
+
+Output:
+
+```text
+Hello Java
+```
+
+Explanation: We cannot extend the `Parent` class because it is declared as `final`.
+
+### 4\. Final vs Finally vs Finalize
+
+These three terms are different in Java.
+
+| Keyword    | Meaning                                                                                                    |
+| ---------- | ---------------------------------------------------------------------------------------------------------- |
+| final      | Restricts modification, overriding or inheritance                                                          |
+| finally    | Block used with exception handling; normally executes whether an exception occurs or not                   |
+| finalize() | Deprecated method historically associated with garbage collection; should not be used for resource cleanup |
+
+### 5\. Important Points
+
+* A final variable cannot be reassigned.
+
+* A final method cannot be overridden.
+
+* A final class cannot be inherited.
+
+* A constructor cannot be declared `final`.
+
+* A final reference variable cannot point to another object, but the object's internal state may still be changed.
+
+### 6\. Interview Questions
+
+* What is the final keyword in Java?
+
+* How many ways can we use `final`?
+
+* Can we override a final method? No.
+
+* Can we inherit a final class? No.
+
+* Can we declare a constructor as final? No.
+
+* What is the difference between final, finally and finalize?
+
+* Can we initialize a final variable later? Yes, once, for example through a constructor or an initializer block.
+
+Next topic: Packages in Java.
