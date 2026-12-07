@@ -1768,3 +1768,68 @@ Input: `Nurses Run`
 Output: `Palindrome`
 
 Next: String Programs 57–60.
+
+import java.util.Scanner;
+
+class StringEqual {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter first string:");
+        String s1 = sc.nextLine();
+
+        System.out.println("Enter second string:");
+        String s2 = sc.nextLine();
+
+        if (s1.length() != s2.length()) {
+            System.out.println("Strings are not equal");
+        } else {
+            int count = 0;
+
+            for (int i = 0; i < s1.length(); i++) {
+                if (s1.charAt(i) == s2.charAt(i)) {
+                    count++;
+                }
+            }
+
+            if (count == s1.length()) {
+                System.out.println("Strings are equal");
+            } else {
+                System.out.println("Strings are not equal");
+            }
+        }
+    }
+}
+
+import java.util.Scanner;
+
+class LongestUniqueSubstring {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter a string:");
+        String s = sc.nextLine();
+
+        String longest = "";
+
+        for (int i = 0; i < s.length(); i++) {
+            String temp = "";
+
+            for (int j = i; j < s.length(); j++) {
+                char ch = s.charAt(j);
+
+                if (temp.indexOf(ch) != -1) {
+                    break;
+                }
+
+                temp = temp + ch;
+            }
+
+            if (temp.length() > longest.length()) {
+                longest = temp;
+            }
+        }
+
+        System.out.println("Longest substring: " + longest);
+    }
+}
