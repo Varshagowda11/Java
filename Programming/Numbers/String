@@ -1601,3 +1601,170 @@ class CheckSubstring
 - Output: `Substring Found`
 
 **Next: String Programs 53–56.**
+
+### Java String Programs 53–56
+
+### 53\. Find the Number of Characters Without Using length()
+
+```java
+import java.util.Scanner;
+
+class CountCharacters
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter a String:");
+        String s = sc.nextLine();
+
+        int count = 0;
+
+        for(char ch : s.toCharArray())
+        {
+            count++;
+        }
+
+        System.out.println("Number of Characters = " + count);
+    }
+}
+```
+
+Example: Input: `Java`
+
+Output: `4`
+
+### 54\. Remove All Duplicate Words from a String
+
+```java
+import java.util.Scanner;
+
+class RemoveDuplicateWords
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter a String:");
+        String s = sc.nextLine();
+
+        String words[] = s.split("\\s+");
+        String result = "";
+
+        for(int i = 0; i < words.length; i++)
+        {
+            boolean found = false;
+
+            for(int j = 0; j < i; j++)
+            {
+                if(words[i].equals(words[j]))
+                {
+                    found = true;
+                    break;
+                }
+            }
+
+            if(!found)
+            {
+                result = result + words[i] + " ";
+            }
+        }
+
+        System.out.println("Result = " + result.trim());
+    }
+}
+```
+
+Example:
+
+Input: `Java is easy and Java is powerful`
+
+Output: `Java is easy and powerful`
+
+### 55\. Find the Second Non-Repeated Character
+
+```java
+import java.util.Scanner;
+
+class SecondNonRepeated
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter a String:");
+        String s = sc.nextLine();
+
+        int count = 0;
+
+        for(int i = 0; i < s.length(); i++)
+        {
+            int freq = 0;
+
+            for(int j = 0; j < s.length(); j++)
+            {
+                if(s.charAt(i) == s.charAt(j))
+                    freq++;
+            }
+
+            if(freq == 1)
+            {
+                count++;
+
+                if(count == 2)
+                {
+                    System.out.println("Second Non-Repeated Character = " + s.charAt(i));
+                    return;
+                }
+            }
+        }
+
+        System.out.println("No Second Non-Repeated Character");
+    }
+}
+```
+
+Example:
+
+Input: `swiss`
+
+Output: `i`
+
+### 56\. Check Whether a String Is a Palindrome Ignoring Spaces and Case
+
+```java
+import java.util.Scanner;
+
+class PalindromeIgnoreSpace
+{
+    public static void main(String[] args)
+    {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter a String:");
+        String s = sc.nextLine();
+
+        s = s.replace(" ", "").toLowerCase();
+
+        String rev = "";
+
+        for(int i = s.length()-1; i >= 0; i--)
+        {
+            rev = rev + s.charAt(i);
+        }
+
+        if(s.equals(rev))
+            System.out.println("Palindrome");
+        else
+            System.out.println("Not Palindrome");
+    }
+}
+```
+
+Example:
+
+Input: `Nurses Run`
+
+Output: `Palindrome`
+
+Next: String Programs 57–60.
