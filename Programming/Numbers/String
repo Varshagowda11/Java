@@ -1833,3 +1833,62 @@ class LongestUniqueSubstring {
         System.out.println("Longest substring: " + longest);
     }
 }
+
+59. Check whether one string is a rotation of another
+import java.util.Scanner;
+
+class StringRotation {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter first string:");
+        String s1 = sc.nextLine();
+
+        System.out.println("Enter second string:");
+        String s2 = sc.nextLine();
+
+        if (s1.length() == s2.length() &&
+            (s1 + s1).contains(s2)) {
+            System.out.println("Strings are rotations");
+        } else {
+            System.out.println("Strings are not rotations");
+        }
+    }
+}
+
+
+Example: ABCD and CDAB → Strings are rotations.
+60. Find the most frequent word in a string
+import java.util.Scanner;
+
+class MostFrequentWord {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter a sentence:");
+        String s = sc.nextLine();
+
+        String[] words = s.split("\\s+");
+
+        String result = "";
+        int max = 0;
+
+        for (int i = 0; i < words.length; i++) {
+            int count = 0;
+
+            for (int j = 0; j < words.length; j++) {
+                if (words[i].equalsIgnoreCase(words[j])) {
+                    count++;
+                }
+            }
+
+            if (count > max) {
+                max = count;
+                result = words[i];
+            }
+        }
+
+        System.out.println("Most frequent word: " + result);
+        System.out.println("Frequency: " + max);
+    }
+}
