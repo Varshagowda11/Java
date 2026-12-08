@@ -3671,3 +3671,198 @@ These three terms are different in Java.
 * Can we initialize a final variable later? Yes, once, for example through a constructor or an initializer block.
 
 Next topic: Packages in Java.
+
+### 16\. Packages in Java
+
+Definition: A package in Java is a collection of related classes, interfaces, enums and subpackages.
+
+Packages are used to organize Java programs and avoid naming conflicts.
+
+### 1\. Advantages of Packages
+
+* Code organization.
+
+* Code reusability.
+
+* Avoids naming conflicts.
+
+* Provides access protection.
+
+* Makes programs easier to maintain.
+
+### 2\. Types of Packages
+
+Java packages are mainly divided into two types:
+
+* Built-in packages
+
+* User-defined packages
+
+### 1\. Built-in Packages
+
+Definition: Packages that are already provided by Java are called built-in packages.
+
+Some commonly used packages:
+
+| Package   | Purpose                                 |
+| --------- | --------------------------------------- |
+| java.lang | Basic Java classes                      |
+| java.util | Utility classes like Scanner, ArrayList |
+| java.io   | Input and output operations             |
+| java.net  | Networking                              |
+| java.sql  | Database connectivity                   |
+| java.time | Date and time operations                |
+
+Example: Using Scanner from java.util
+
+```java
+import java.util.Scanner;
+
+public class Demo {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter your name:");
+        String name = sc.nextLine();
+
+        System.out.println("Hello " + name);
+
+        sc.close();
+    }
+}
+```
+
+Output:
+
+```text
+Enter your name:
+Varsha
+Hello Varsha
+```
+
+### 2\. User-Defined Packages
+
+Definition: Packages created by programmers are called user-defined packages.
+
+### Step 1: Create a package
+
+Create a Java file named `Student.java`.
+
+```java
+package mypackage;
+
+public class Student {
+
+    public void display() {
+        System.out.println("Welcome to Java Package");
+    }
+}
+```
+
+### Step 2: Create another class
+
+Create a Java file named `Demo.java`.
+
+```java
+import mypackage.Student;
+
+public class Demo {
+
+    public static void main(String[] args) {
+
+        Student s = new Student();
+
+        s.display();
+    }
+}
+```
+
+Output:
+
+```text
+Welcome to Java Package
+```
+
+Explanation:
+
+* `package mypackage;` declares the package.
+
+* `import mypackage.Student;` imports the Student class.
+
+* We create an object and call its method.
+
+### 3\. Types of Import Statements
+
+### 1\. Import a Specific Class
+
+```java
+import java.util.Scanner;
+```
+
+### 2\. Import All Classes from a Package
+
+```java
+import java.util.*;
+```
+
+The `*` imports accessible types in that package, not its subpackages.
+
+### 3\. Fully Qualified Class Name
+
+We can use a class without an import statement by writing its complete package name.
+
+```java
+public class Demo {
+    public static void main(String[] args) {
+
+        java.util.Scanner sc =
+            new java.util.Scanner(System.in);
+
+        System.out.println("Enter a number:");
+        int n = sc.nextInt();
+
+        System.out.println(n);
+
+        sc.close();
+    }
+}
+```
+
+### 4\. Important Rules
+
+* The package declaration must be the first non-comment statement in a Java source file.
+
+* A Java file can have only one package declaration.
+
+* We can import multiple packages.
+
+* The `java.lang` package is imported automatically.
+
+* Subpackages are separate packages.
+
+### 5\. Difference Between Built-in and User-Defined Packages
+
+| Built-in Package          | User-Defined Package              |
+| ------------------------- | --------------------------------- |
+| Provided by Java          | Created by programmers            |
+| Already available in Java | Created according to requirements |
+| Example: java.util        | Example: mypackage                |
+
+### 6\. Interview Questions
+
+* What is a package in Java?
+
+* Why do we use packages?
+
+* What are the types of packages?
+
+* What is the use of the import keyword?
+
+* Which package is imported automatically? java.lang
+
+* Can we create our own package? Yes.
+
+* Does importing `java.util.*` import its subpackages? No.
+
+Next topic: Access Modifiers in Java (`private`, `default`, `protected`, `public`).
