@@ -3866,3 +3866,199 @@ public class Demo {
 * Does importing `java.util.*` import its subpackages? No.
 
 Next topic: Access Modifiers in Java (`private`, `default`, `protected`, `public`).
+
+### 17\. Access Modifiers in Java
+
+Definition: Access modifiers in Java are used to control the visibility and accessibility of classes, methods, variables and constructors.
+
+Java has four access levels:
+
+* `private`
+
+* `default`
+
+* `protected`
+
+* `public`
+
+### 1\. Private Access Modifier
+
+Definition: The `private` modifier allows access only within the same class.
+
+### Example Program
+
+```java
+class Student {
+
+    private int id = 101;
+
+    void display() {
+        System.out.println(id);
+    }
+}
+
+public class Demo {
+    public static void main(String[] args) {
+
+        Student s = new Student();
+        s.display();
+    }
+}
+```
+
+Output:
+
+```text
+101
+```
+
+Explanation: The variable `id` is private, so it cannot be accessed directly outside the `Student` class. We access it through the `display()` method.
+
+### 2\. Default Access Modifier
+
+Definition: If we do not specify any access modifier, Java uses default access (also called package-private).
+
+It allows access only within the same package.
+
+### Example Program
+
+```java
+class Student {
+
+    int id = 101;
+
+    void display() {
+        System.out.println(id);
+    }
+}
+
+public class Demo {
+    public static void main(String[] args) {
+
+        Student s = new Student();
+        s.display();
+    }
+}
+```
+
+Output:
+
+```text
+101
+```
+
+Explanation: No access modifier is specified for `id` and `display()`, so they have default access.
+
+### 3\. Protected Access Modifier
+
+Definition: The `protected` modifier allows access:
+
+* Within the same package.
+
+* In subclasses in other packages, subject to Java's inheritance access rules.
+
+### Example Program
+
+```java
+class Parent {
+
+    protected void display() {
+        System.out.println("Protected Method");
+    }
+}
+
+class Child extends Parent {
+
+    void show() {
+        display();
+    }
+}
+
+public class Demo {
+    public static void main(String[] args) {
+
+        Child obj = new Child();
+        obj.show();
+    }
+}
+```
+
+Output:
+
+```text
+Protected Method
+```
+
+Explanation: The `Child` class inherits from `Parent`, so it can access the protected method.
+
+### 4\. Public Access Modifier
+
+Definition: The `public` modifier allows access from anywhere, provided the class or member is otherwise accessible.
+
+### Example Program
+
+```java
+public class Student {
+
+    public int id = 101;
+
+    public void display() {
+        System.out.println(id);
+    }
+
+    public static void main(String[] args) {
+
+        Student s = new Student();
+        s.display();
+    }
+}
+```
+
+Output:
+
+```text
+101
+```
+
+### 5\. Difference Between Access Modifiers
+
+| Access Modifier | Same Class | Same Package | Subclass in Other Package | Other Package |
+| --------------- | ---------- | ------------ | ------------------------- | ------------- |
+| private         | Yes        | No           | No                        | No            |
+| default         | Yes        | Yes          | No                        | No            |
+| protected       | Yes        | Yes          | Yes*                      | No            |
+| public          | Yes        | Yes          | Yes                       | Yes           |
+
+\*Protected access in another package is available through inheritance, subject to Java's access rules.
+
+### 6\. Real-World Example
+
+Think about a banking application:
+
+* `private`: Account password or internal balance data.
+
+* `default`: Internal classes used within the same package.
+
+* `protected`: Members intended for subclasses.
+
+* `public`: Methods such as `deposit()` that users can access through the application.
+
+### 7\. Important Interview Questions
+
+* What are access modifiers in Java?
+
+* How many access modifiers are available in Java? Four.
+
+* Which is the most restrictive access modifier? private.
+
+* Which modifier provides the widest access? public.
+
+* What is default access?
+
+* Can we declare a top-level class as private? No.
+
+* Can a constructor be private? Yes.
+
+* What is the difference between private and protected?
+
+Next topic: Encapsulation in Java.
