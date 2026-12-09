@@ -1892,3 +1892,134 @@ class MostFrequentWord {
         System.out.println("Frequency: " + max);
     }
 }
+
+### Java String Programs 61–64
+
+### 61\. Check whether a string contains only lowercase letters
+
+```java
+import java.util.Scanner;
+
+class LowercaseCheck {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter a string:");
+        String s = sc.nextLine();
+
+        boolean flag = true;
+
+        for (int i = 0; i < s.length(); i++) {
+            if (s.charAt(i) < 'a' || s.charAt(i) > 'z') {
+                flag = false;
+                break;
+            }
+        }
+
+        if (flag) {
+            System.out.println("Only lowercase letters");
+        } else {
+            System.out.println("Not only lowercase letters");
+        }
+    }
+}
+```
+
+Example: `hello` → Only lowercase letters.
+
+### 62\. Check whether a string contains only uppercase letters
+
+```java
+import java.util.Scanner;
+
+class UppercaseCheck {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter a string:");
+        String s = sc.nextLine();
+
+        boolean flag = true;
+
+        for (int i = 0; i < s.length(); i++) {
+            if (s.charAt(i) < 'A' || s.charAt(i) > 'Z') {
+                flag = false;
+                break;
+            }
+        }
+
+        if (flag) {
+            System.out.println("Only uppercase letters");
+        } else {
+            System.out.println("Not only uppercase letters");
+        }
+    }
+}
+```
+
+Example: `JAVA` → Only uppercase letters.
+
+### 63\. Find the number of uppercase and lowercase letters
+
+```java
+import java.util.Scanner;
+
+class UpperLowerCount {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter a string:");
+        String s = sc.nextLine();
+
+        int upper = 0;
+        int lower = 0;
+
+        for (int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
+
+            if (ch >= 'A' && ch <= 'Z') {
+                upper++;
+            } else if (ch >= 'a' && ch <= 'z') {
+                lower++;
+            }
+        }
+
+        System.out.println("Uppercase: " + upper);
+        System.out.println("Lowercase: " + lower);
+    }
+}
+```
+
+Example: `Java PROGRAM` → Uppercase: 7, Lowercase: 3.
+
+### 64\. Remove all numbers from a string
+
+```java
+import java.util.Scanner;
+
+class RemoveNumbers {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter a string:");
+        String s = sc.nextLine();
+
+        String result = "";
+
+        for (int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
+
+            if (ch < '0' || ch > '9') {
+                result = result + ch;
+            }
+        }
+
+        System.out.println("Result: " + result);
+    }
+}
+```
+
+Example: `Java123Programming45` → `JavaProgramming`
+
+Next set: String Programs 65–68.
+
