@@ -4062,3 +4062,164 @@ Think about a banking application:
 * What is the difference between private and protected?
 
 Next topic: Encapsulation in Java.
+
+### 18\. Encapsulation in Java
+
+Definition: Encapsulation is the process of wrapping data (variables) and methods into a single unit (class) and protecting the data from direct access.
+
+In Java, encapsulation is mainly achieved by:
+
+* Declaring variables as `private`.
+
+* Providing public getter and setter methods to access and update those variables.
+
+### 1\. Why Do We Use Encapsulation?
+
+* To achieve data security.
+
+* To protect data from direct access.
+
+* To control how data is modified.
+
+* To improve code maintainability.
+
+### 2\. Example Program
+
+```java
+class Student {
+
+    private int id;
+    private String name;
+
+    // Setter method
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    // Getter method
+    public int getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+}
+
+public class Demo {
+
+    public static void main(String[] args) {
+
+        Student s = new Student();
+
+        s.setId(101);
+        s.setName("Varsha");
+
+        System.out.println(s.getId());
+        System.out.println(s.getName());
+    }
+}
+```
+
+Output:
+
+```text
+101
+Varsha
+```
+
+### 3\. Explanation
+
+Let's understand the program step by step.
+
+Step 1: Private variables
+
+```java
+private int id;
+private String name;
+```
+
+These variables cannot be accessed directly outside the `Student` class.
+
+Step 2: Setter methods
+
+```java
+public void setId(int id) {
+    this.id = id;
+}
+```
+
+Setter methods are used to assign or update values.
+
+Step 3: Getter methods
+
+```java
+public int getId() {
+    return id;
+}
+```
+
+Getter methods are used to retrieve values.
+
+Step 4: Accessing data
+
+```java
+s.setId(101);
+System.out.println(s.getId());
+```
+
+We use setter and getter methods to update and read the private data.
+
+### 4\. Real-World Example
+
+Think about an ATM machine.
+
+* You cannot directly access the internal bank database.
+
+* You enter your PIN to verify your identity.
+
+* You use available operations to check your balance or withdraw money.
+
+Similarly, encapsulation protects data and provides controlled access through methods.
+
+### 5\. Advantages of Encapsulation
+
+* Data hiding.
+
+* Better security and control over data.
+
+* Code reusability and maintainability.
+
+* Easy to modify internal implementation.
+
+* Validation can be added before updating values.
+
+### 6\. Encapsulation vs Data Hiding
+
+| Encapsulation                             | Data Hiding                       |
+| ----------------------------------------- | --------------------------------- |
+| Wrapping data and methods into a class    | Restricting direct access to data |
+| Achieved using classes and access control | Commonly achieved using private   |
+| Focuses on bundling and controlled access | Focuses on protecting data        |
+
+### 7\. Important Interview Questions
+
+* What is encapsulation in Java?
+
+* How can we achieve encapsulation?
+
+* Why do we declare variables as private?
+
+* What are getter and setter methods?
+
+* What are the advantages of encapsulation?
+
+* What is the difference between encapsulation and data hiding?
+
+* Is encapsulation possible without getters and setters? Yes. We can provide other controlled public methods instead.
+
+Next topic: Inheritance in Java.
