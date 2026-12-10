@@ -2023,3 +2023,163 @@ Example: `Java123Programming45` → `JavaProgramming`
 
 Next set: String Programs 65–68.
 
+### Java String Programs 65–68
+
+### 65\. Remove all special characters from a string
+
+```java
+import java.util.Scanner;
+
+class RemoveSpecialCharacters {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter a string:");
+        String s = sc.nextLine();
+
+        String result = "";
+
+        for (int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
+
+            if ((ch >= 'A' && ch <= 'Z') ||
+                (ch >= 'a' && ch <= 'z') ||
+                (ch >= '0' && ch <= '9') || ch == ' ') {
+                result = result + ch;
+            }
+        }
+
+        System.out.println("Result: " + result);
+    }
+}
+```
+
+Example: `Java@123#Code!` → `Java123Code`
+
+### 66\. Find the ASCII value of every character
+
+```java
+import java.util.Scanner;
+
+class ASCIIValues {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter a string:");
+        String s = sc.nextLine();
+
+        for (int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
+
+            System.out.println(ch + " = " + (int) ch);
+        }
+    }
+}
+```
+
+Example: `ABC`
+
+Output:
+
+```text
+A = 65
+B = 66
+C = 67
+```
+
+### 67\. Find the count of each word in a sentence
+
+```java
+import java.util.Scanner;
+
+class WordFrequency {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter a sentence:");
+        String s = sc.nextLine();
+
+        String[] words = s.split("\\s+");
+
+        for (int i = 0; i < words.length; i++) {
+            boolean found = false;
+
+            for (int k = 0; k < i; k++) {
+                if (words[i].equalsIgnoreCase(words[k])) {
+                    found = true;
+                    break;
+                }
+            }
+
+            if (!found) {
+                int count = 0;
+
+                for (int j = 0; j < words.length; j++) {
+                    if (words[i].equalsIgnoreCase(words[j])) {
+                        count++;
+                    }
+                }
+
+                System.out.println(words[i] + " = " + count);
+            }
+        }
+    }
+}
+```
+
+Example: `Java Python Java C Python Java`
+
+Output:
+
+```text
+Java = 3
+Python = 2
+C = 1
+```
+
+### 68\. Find the longest palindrome word in a sentence
+
+```java
+import java.util.Scanner;
+
+class LongestPalindromeWord {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter a sentence:");
+        String s = sc.nextLine();
+
+        String[] words = s.split("\\s+");
+
+        String longest = "";
+
+        for (int i = 0; i < words.length; i++) {
+            String word = words[i];
+            String rev = "";
+
+            for (int j = word.length() - 1; j >= 0; j--) {
+                rev = rev + word.charAt(j);
+            }
+
+            if (word.equalsIgnoreCase(rev) &&
+                word.length() > longest.length()) {
+                longest = word;
+            }
+        }
+
+        if (longest.length() > 0) {
+            System.out.println("Longest palindrome word: " + longest);
+        } else {
+            System.out.println("No palindrome word found");
+        }
+    }
+}
+```
+
+Example: `madam level Java Malayalam`
+
+Output:
+
+```text
+Longest palindrome word: Malayalam
+```
