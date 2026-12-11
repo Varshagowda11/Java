@@ -2183,3 +2183,134 @@ Output:
 ```text
 Longest palindrome word: Malayalam
 ```
+
+### Java String Programs 69–72
+
+### 69\. Find the shortest palindrome word in a sentence
+
+```java
+import java.util.Scanner;
+
+class ShortestPalindromeWord {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter a sentence:");
+        String s = sc.nextLine();
+
+        String[] words = s.split("\\s+");
+
+        String shortest = "";
+
+        for (int i = 0; i < words.length; i++) {
+            String word = words[i];
+            String rev = "";
+
+            for (int j = word.length() - 1; j >= 0; j--) {
+                rev = rev + word.charAt(j);
+            }
+
+            if (word.equalsIgnoreCase(rev)) {
+                if (shortest.equals("") ||
+                    word.length() < shortest.length()) {
+                    shortest = word;
+                }
+            }
+        }
+
+        if (!shortest.equals("")) {
+            System.out.println("Shortest palindrome: " + shortest);
+        } else {
+            System.out.println("No palindrome found");
+        }
+    }
+}
+```
+
+Example: `madam level wow Java`
+
+Output: `wow`
+
+### 70\. Count the number of substrings in a string
+
+```java
+import java.util.Scanner;
+
+class CountSubstrings {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter a string:");
+        String s = sc.nextLine();
+
+        int count = 0;
+
+        for (int i = 0; i < s.length(); i++) {
+            for (int j = i + 1; j <= s.length(); j++) {
+                count++;
+            }
+        }
+
+        System.out.println("Total substrings: " + count);
+    }
+}
+```
+
+Example: `ABC`
+
+Output: `6`
+
+### 71\. Find the first word in a sentence
+
+```java
+import java.util.Scanner;
+
+class FirstWord {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter a sentence:");
+        String s = sc.nextLine().trim();
+
+        if (s.isEmpty()) {
+            System.out.println("No word found");
+        } else {
+            String[] words = s.split("\\s+");
+            System.out.println("First word: " + words[0]);
+        }
+    }
+}
+```
+
+Example: `Java is easy to learn`
+
+Output: `Java`
+
+### 72\. Find the last word in a sentence
+
+```java
+import java.util.Scanner;
+
+class LastWord {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter a sentence:");
+        String s = sc.nextLine().trim();
+
+        if (s.isEmpty()) {
+            System.out.println("No word found");
+        } else {
+            String[] words = s.split("\\s+");
+            System.out.println("Last word: " +
+                               words[words.length - 1]);
+        }
+    }
+}
+```
+
+Example: `Java is easy to learn`
+
+Output: `learn`
+
+Next: String Programs 73–76.
