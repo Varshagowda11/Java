@@ -4223,3 +4223,226 @@ Similarly, encapsulation protects data and provides controlled access through me
 * Is encapsulation possible without getters and setters? Yes. We can provide other controlled public methods instead.
 
 Next topic: Inheritance in Java.
+
+### 19\. Inheritance in Java
+
+Definition: Inheritance is an OOP concept in which one class acquires the properties (variables) and behaviours (methods) of another class.
+
+Inheritance helps us achieve code reusability.
+
+* Parent class: The class whose properties are inherited. Also called superclass or base class.
+
+* Child class: The class that inherits properties. Also called subclass or derived class.
+
+* `extends`: Keyword used to inherit a class.
+
+### 1\. Syntax of Inheritance
+
+```java
+class Parent {
+    // variables and methods
+}
+
+class Child extends Parent {
+    // additional variables and methods
+}
+```
+
+### 2\. Simple Inheritance Example
+
+```java
+class Animal {
+
+    void eat() {
+        System.out.println("Animal is eating");
+    }
+}
+
+class Dog extends Animal {
+
+    void bark() {
+        System.out.println("Dog is barking");
+    }
+}
+
+public class Demo {
+
+    public static void main(String[] args) {
+
+        Dog d = new Dog();
+
+        d.eat();
+        d.bark();
+    }
+}
+```
+
+Output:
+
+```text
+Animal is eating
+Dog is barking
+```
+
+Explanation:
+
+* `Animal` is the parent class.
+
+* `Dog` is the child class.
+
+* `Dog extends Animal` means Dog inherits from Animal.
+
+* The Dog object can access both `eat()` and `bark()`.
+
+### 3\. Types of Inheritance in Java
+
+Java has five commonly discussed inheritance types:
+
+1\. Single Inheritance
+
+One child class inherits from one parent class.
+
+![Python Inheritance Explained: Types and Use Cases | Codecademy](https://images.openai.com/static-rsc-4/eYNcZX4Y2QEFXl0vhCYg-fS2jMdNaINa9T22DvAHv4V7gQKd8O-qd7Nxuwa4diz37pdkXnrPWJWaqCLpGS3AxVT7kkQMSX773hAuDiNNEma421o74j287ZJV93zgy8i83Wt9D2klutLzSEwdkZoDh978JFSCAA5EeBwdIv8rho5hHXMkENt3o-bZqZEv9NQc?purpose=fullsize)
+
+```java
+class A { }
+class B extends A { }
+```
+
+2\. Multilevel Inheritance
+
+A class inherits from a child class, forming a chain.
+
+![Inheritance in Java With Examples](https://images.openai.com/static-rsc-4/GZ3jTNpqTQ46vkpedkt8hKNpg7bOaU7HF8NwzBrcs4HL1qGpsGoDM5z4l9Z_PU9kK3qqJ8XvceENxFotSVtog_NK9ymYx-gddgN-LrxqqWKuk3HjCjU-lbsH5lehjAJq1xfoXpYf4rsAvQd4DHWN2_2nBK1-J30o-Pnb1iH8X92xrsq6FzUgaihkvDN53eGF?purpose=fullsize)
+
+```java
+class A { }
+class B extends A { }
+class C extends B { }
+```
+
+3\. Hierarchical Inheritance
+
+Multiple child classes inherit from one parent class.
+
+![Understanding Inheritance in Object-Oriented Programming | by J.Kaur | Medium](https://images.openai.com/static-rsc-4/mfxQcp3T6n9v6qrtIi__KcCE6WPiXk2vGF9ILQfR0132ePadBAon7XP97m4DSCVVv89bt5g-oIBpOcRHXGQq09zveo-BVEkAAyYhKuOGesVc-Dj_Y2O7w4uQf3iJxjYarVqmj_ye6Yba1SjQj2G1RcjaIm_fO9IhemmtC_zwJF3aMm2miAhkFKvjviULHk0E?purpose=fullsize)
+
+```java
+class A { }
+class B extends A { }
+class C extends A { }
+```
+
+4\. Multiple Inheritance
+
+One child class inherits from multiple parent classes.
+
+![Java Program to Implement multiple inheritance | PrepInsta](https://images.openai.com/static-rsc-4/jmeWGKfPdDXMPYkFafj1G2YFYkDStYD9Kn_zrTRq40H3mY4vaV0cQXXVokGK2ZbRBtlCLVK1hmH2uQftwUJgMnc5xLM-VBz8TLFB5DRbBf6p5CfhxddD3bcSeDooB-ppQzaNMk7VYhSxw2SOj8vYeOt5YQMEV2Bc3NJwSd3OfYPpz5S07PsD8UWfowGVSRQv?purpose=fullsize)
+
+```java
+// Not supported with classes in Java
+class C extends A, B { }
+```
+
+Java does not support multiple inheritance through classes, but it supports it through interfaces.
+
+5\. Hybrid Inheritance
+
+Combination of two or more types of inheritance.
+
+![Types Of Inheritance that are possible in C# | by Lynda Nneka | Medium](https://images.openai.com/static-rsc-4/eXoAtHHWsiW6YrU1_EK8Idk85kwGhl-a-4XeUxZkdCYPhNq0QKfObqv4_-7s7rSpCSUZI1DM8EQloagNwO2o2cYl5-6cgPVvZPDz3QuD_Lge1ic4ywGx_ePfiTKriHLuEOshaJzu4yOQ5JzftKF3mBl8KqTc0UtStbOr0ULRj69pHkCmoxjzuIkyIyzFEEaO?purpose=fullsize)
+
+Java can achieve hybrid inheritance using interfaces, without multiple inheritance of classes.
+
+### 4\. Example of Multilevel Inheritance
+
+```java
+class Animal {
+
+    void eat() {
+        System.out.println("Eating");
+    }
+}
+
+class Dog extends Animal {
+
+    void bark() {
+        System.out.println("Barking");
+    }
+}
+
+class Puppy extends Dog {
+
+    void weep() {
+        System.out.println("Weeping");
+    }
+}
+
+public class Demo {
+
+    public static void main(String[] args) {
+
+        Puppy p = new Puppy();
+
+        p.eat();
+        p.bark();
+        p.weep();
+    }
+}
+```
+
+Output:
+
+```text
+Eating
+Barking
+Weeping
+```
+
+### 5\. Advantages of Inheritance
+
+* Code reusability.
+
+* Reduces code duplication.
+
+* Supports method overriding.
+
+* Makes code easier to maintain.
+
+* Helps achieve runtime polymorphism.
+
+### 6\. Important Rules
+
+* Java supports single, multilevel and hierarchical inheritance through classes.
+
+* Java does not support multiple inheritance through classes.
+
+* Constructors are not inherited.
+
+* Private members are not directly accessible in a child class.
+
+* A class uses `extends` to inherit another class.
+
+* A class can directly extend only one class.
+
+### 7\. Interview Questions
+
+* What is inheritance in Java?
+
+* Why do we use inheritance?
+
+* What is the difference between parent and child classes?
+
+* Which keyword is used for inheritance? extends
+
+* Does Java support multiple inheritance through classes? No.
+
+* Can constructors be inherited? No.
+
+* What is multilevel inheritance?
+
+* What is hierarchical inheritance?
+
+* What is the advantage of inheritance? Code reusability.
+
+Next topic: Method Overriding in Java.
