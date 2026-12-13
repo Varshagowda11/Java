@@ -4446,3 +4446,233 @@ Weeping
 * What is the advantage of inheritance? Code reusability.
 
 Next topic: Method Overriding in Java.
+
+### 20\. Method Overriding in Java
+
+Definition: Method overriding is a process in which a child class provides its own implementation of a method that is already defined in its parent class.
+
+Method overriding is used to achieve runtime polymorphism in Java.
+
+### 1\. Rules of Method Overriding
+
+* Inheritance is required.
+
+* The method name must be the same.
+
+* The parameter list must be the same.
+
+* The return type must be the same or covariant.
+
+* The access modifier cannot be more restrictive than the parent method.
+
+* Static methods cannot be overridden; they are hidden.
+
+* Private methods cannot be overridden.
+
+### 2\. Simple Method Overriding Example
+
+```java
+class Animal {
+
+    void sound() {
+        System.out.println("Animal makes sound");
+    }
+}
+
+class Dog extends Animal {
+
+    @Override
+    void sound() {
+        System.out.println("Dog barks");
+    }
+}
+
+public class Demo {
+
+    public static void main(String[] args) {
+
+        Dog d = new Dog();
+
+        d.sound();
+    }
+}
+```
+
+Output:
+
+```text
+Dog barks
+```
+
+Explanation:
+
+* `Animal` is the parent class.
+
+* `Dog` is the child class.
+
+* Both classes have a method named `sound()` with the same parameters.
+
+* The child class provides its own implementation.
+
+* `@Override` indicates that the method is intended to override a parent method.
+
+### 3\. Runtime Polymorphism Using Method Overriding
+
+This is an important concept for Java interviews.
+
+```java
+class Animal {
+
+    void sound() {
+        System.out.println("Animal makes sound");
+    }
+}
+
+class Dog extends Animal {
+
+    @Override
+    void sound() {
+        System.out.println("Dog barks");
+    }
+}
+
+class Cat extends Animal {
+
+    @Override
+    void sound() {
+        System.out.println("Cat meows");
+    }
+}
+
+public class Demo {
+
+    public static void main(String[] args) {
+
+        Animal a;
+
+        a = new Dog();
+        a.sound();
+
+        a = new Cat();
+        a.sound();
+    }
+}
+```
+
+Output:
+
+```text
+Dog barks
+Cat meows
+```
+
+Explanation:
+
+```java
+Animal a;
+```
+
+A parent class reference is created.
+
+```java
+a = new Dog();
+a.sound();
+```
+
+The Dog object's overridden method executes.
+
+```java
+a = new Cat();
+a.sound();
+```
+
+The Cat object's overridden method executes.
+
+Important: The method implementation is selected at runtime based on the actual object.
+
+### 4\. Using `super` Keyword in Method Overriding
+
+The `super` keyword is used to access the parent class implementation.
+
+```java
+class Parent {
+
+    void display() {
+        System.out.println("Parent method");
+    }
+}
+
+class Child extends Parent {
+
+    @Override
+    void display() {
+
+        super.display();
+
+        System.out.println("Child method");
+    }
+}
+
+public class Demo {
+
+    public static void main(String[] args) {
+
+        Child c = new Child();
+
+        c.display();
+    }
+}
+```
+
+Output:
+
+```text
+Parent method
+Child method
+```
+
+### 5\. Method Overloading vs Method Overriding
+
+| Method Overloading               | Method Overriding                       |
+| -------------------------------- | --------------------------------------- |
+| Same method name                 | Same method name                        |
+| Different parameters             | Same parameters                         |
+| Inheritance not required         | Inheritance required                    |
+| Compile-time polymorphism        | Runtime polymorphism                    |
+| Usually occurs in the same class | Occurs between parent and child classes |
+
+### 6\. Real-World Example
+
+Consider a payment application.
+
+* Parent class: `Payment`
+
+* Child class: `GooglePay`
+
+* Child class: `PhonePe`
+
+Both child classes can provide their own implementation of the `pay()` method.
+
+### 7\. Important Interview Questions
+
+* What is method overriding?
+
+* Why do we use method overriding?
+
+* Which annotation is used for overriding? @Override
+
+* Is inheritance required for method overriding? Yes.
+
+* Can we override a static method? No.
+
+* Can we override a private method? No.
+
+* Can we override a final method? No.
+
+* What is runtime polymorphism?
+
+* What is the difference between overloading and overriding?
+
+* What is the use of `super` in method overriding?
+
+Next topic: Polymorphism in Java.
