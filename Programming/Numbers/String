@@ -2314,3 +2314,123 @@ Example: `Java is easy to learn`
 Output: `learn`
 
 Next: String Programs 73–76.
+
+### Java String Programs 73–76
+
+### 73\. Find the middle character of a string
+
+```java
+import java.util.Scanner;
+
+class MiddleCharacter {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter a string:");
+        String s = sc.nextLine();
+
+        int mid = s.length() / 2;
+
+        if (s.length() == 0) {
+            System.out.println("Empty string");
+        } else if (s.length() % 2 == 0) {
+            System.out.println("Middle characters: "
+                    + s.charAt(mid - 1) + s.charAt(mid));
+        } else {
+            System.out.println("Middle character: "
+                    + s.charAt(mid));
+        }
+    }
+}
+```
+
+Example: `JAVA` → `Middle characters: AV`
+
+### 74\. Swap the first and last characters of a string
+
+```java
+import java.util.Scanner;
+
+class SwapFirstLast {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter a string:");
+        String s = sc.nextLine();
+
+        if (s.length() <= 1) {
+            System.out.println("Result: " + s);
+        } else {
+            String result = s.charAt(s.length() - 1)
+                    + s.substring(1, s.length() - 1)
+                    + s.charAt(0);
+
+            System.out.println("Result: " + result);
+        }
+    }
+}
+```
+
+Example: `HELLO` → `OEL L H` (without spaces: `OEL LH`? Actually result is `OELLH`.)
+
+### 75\. Remove the first and last characters of a string
+
+```java
+import java.util.Scanner;
+
+class RemoveFirstLast {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter a string:");
+        String s = sc.nextLine();
+
+        if (s.length() <= 2) {
+            System.out.println("Result: ");
+        } else {
+            String result = s.substring(1, s.length() - 1);
+            System.out.println("Result: " + result);
+        }
+    }
+}
+```
+
+Example: `PROGRAM` → `ROGRA`
+
+### 76\. Check whether a string is a palindrome using recursion
+
+```java
+import java.util.Scanner;
+
+class RecursivePalindrome {
+
+    static boolean isPalindrome(String s, int start, int end) {
+        if (start >= end) {
+            return true;
+        }
+
+        if (s.charAt(start) != s.charAt(end)) {
+            return false;
+        }
+
+        return isPalindrome(s, start + 1, end - 1);
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter a string:");
+        String s = sc.nextLine();
+
+        if (isPalindrome(s, 0, s.length() - 1)) {
+            System.out.println("Palindrome");
+        } else {
+            System.out.println("Not Palindrome");
+        }
+    }
+}
+```
+
+Example: `madam` → `Palindrome`
+
+Next: String Programs 77–80.
