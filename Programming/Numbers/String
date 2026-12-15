@@ -2434,3 +2434,157 @@ class RecursivePalindrome {
 Example: `madam` → `Palindrome`
 
 Next: String Programs 77–80.
+
+### Java String Programs 77–80
+
+### 77\. Reverse a string using recursion
+
+```java
+import java.util.Scanner;
+
+class ReverseRecursion {
+
+    static String reverse(String s) {
+        if (s.length() == 0) {
+            return "";
+        }
+
+        return reverse(s.substring(1)) + s.charAt(0);
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter a string:");
+        String s = sc.nextLine();
+
+        System.out.println("Reverse: " + reverse(s));
+    }
+}
+```
+
+Example: `JAVA` → `AVAJ`
+
+### 78\. Count vowels using recursion
+
+```java
+import java.util.Scanner;
+
+class VowelRecursion {
+
+    static int countVowels(String s, int index) {
+        if (index == s.length()) {
+            return 0;
+        }
+
+        char ch = Character.toLowerCase(s.charAt(index));
+
+        if (ch == 'a' || ch == 'e' || ch == 'i' ||
+            ch == 'o' || ch == 'u') {
+            return 1 + countVowels(s, index + 1);
+        }
+
+        return countVowels(s, index + 1);
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter a string:");
+        String s = sc.nextLine();
+
+        System.out.println("Vowel count: " +
+                countVowels(s, 0));
+    }
+}
+```
+
+Example: `Education` → `5`
+
+### 79\. Check whether two strings are anagrams using sorting
+
+```java
+import java.util.Scanner;
+import java.util.Arrays;
+
+class AnagramSorting {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter first string:");
+        String s1 = sc.nextLine().toLowerCase();
+
+        System.out.println("Enter second string:");
+        String s2 = sc.nextLine().toLowerCase();
+
+        char[] a = s1.toCharArray();
+        char[] b = s2.toCharArray();
+
+        Arrays.sort(a);
+        Arrays.sort(b);
+
+        if (Arrays.equals(a, b)) {
+            System.out.println("Anagram");
+        } else {
+            System.out.println("Not Anagram");
+        }
+    }
+}
+```
+
+Example: `listen` and `silent` → `Anagram`
+
+### 80\. Find the duplicate words in a sentence
+
+```java
+import java.util.Scanner;
+
+class DuplicateWords {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Enter a sentence:");
+        String s = sc.nextLine();
+
+        String[] words = s.toLowerCase().split("\\s+");
+
+        System.out.println("Duplicate words:");
+
+        for (int i = 0; i < words.length; i++) {
+            boolean found = false;
+
+            for (int k = 0; k < i; k++) {
+                if (words[i].equals(words[k])) {
+                    found = true;
+                    break;
+                }
+            }
+
+            if (!found) {
+                int count = 0;
+
+                for (int j = 0; j < words.length; j++) {
+                    if (words[i].equals(words[j])) {
+                        count++;
+                    }
+                }
+
+                if (count > 1) {
+                    System.out.println(words[i] + " = " + count);
+                }
+            }
+        }
+    }
+}
+```
+
+Example: `Java Python Java C Python Java`
+
+Output:
+
+```text
+java = 3
+python = 2
+```
+
+Next: String Programs 81–84.
