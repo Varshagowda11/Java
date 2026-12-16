@@ -4676,3 +4676,212 @@ Both child classes can provide their own implementation of the `pay()` method.
 * What is the use of `super` in method overriding?
 
 Next topic: Polymorphism in Java.
+
+### 23\. Interfaces in Java
+
+### 1\. What is an Interface?
+
+An interface in Java is a blueprint of a class. It specifies methods that a class must implement.
+
+* It is used to achieve abstraction.
+
+* It supports multiple inheritance in Java.
+
+* We use the `interface` keyword to create an interface.
+
+* A class uses the `implements` keyword to implement an interface.
+
+### 2\. Syntax
+
+```java
+interface Animal {
+    void sound();
+}
+
+class Dog implements Animal {
+    public void sound() {
+        System.out.println("Dog barks");
+    }
+}
+```
+
+### 3\. Complete Example
+
+```java
+interface Animal {
+    void sound();
+    void eat();
+}
+
+class Dog implements Animal {
+
+    public void sound() {
+        System.out.println("Dog barks");
+    }
+
+    public void eat() {
+        System.out.println("Dog eats food");
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+
+        Dog d = new Dog();
+
+        d.sound();
+        d.eat();
+    }
+}
+```
+
+Output:
+
+```text
+Dog barks
+Dog eats food
+```
+
+Explanation:
+
+* `Animal` is an interface.
+
+* It contains two abstract methods: `sound()` and `eat()`.
+
+* `Dog` implements the `Animal` interface.
+
+* The `Dog` class provides the implementation for both methods.
+
+* We create a `Dog` object and call its methods.
+
+### 4\. Important Rules of Interface
+
+* We cannot create an object of an interface directly.
+
+* A class uses `implements` to implement an interface.
+
+* Interface abstract methods are implicitly `public abstract`.
+
+* Interface variables are implicitly `public static final`.
+
+* The implementing class must implement all inherited abstract methods unless it is declared abstract.
+
+* A class can implement multiple interfaces.
+
+* An interface can extend another interface.
+
+### 5\. Multiple Inheritance Using Interfaces
+
+Java does not support multiple inheritance using classes, but it supports it using interfaces.
+
+```java
+interface Father {
+    void house();
+}
+
+interface Mother {
+    void gold();
+}
+
+class Child implements Father, Mother {
+
+    public void house() {
+        System.out.println("Father's house");
+    }
+
+    public void gold() {
+        System.out.println("Mother's gold");
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+
+        Child c = new Child();
+
+        c.house();
+        c.gold();
+    }
+}
+```
+
+Output:
+
+```text
+Father's house
+Mother's gold
+```
+
+Here, `Child` implements two interfaces: `Father` and `Mother`.
+
+### 6\. Types of Methods in Interface
+
+Modern Java interfaces can contain:
+
+| Method type     | Description                             |
+| --------------- | --------------------------------------- |
+| Abstract method | Method without a body                   |
+| Default method  | Method with a body using default        |
+| Static method   | Method with a body using static         |
+| Private method  | Helper method used inside the interface |
+
+Example:
+
+```java
+interface Demo {
+
+    void display();
+
+    default void show() {
+        System.out.println("Default method");
+    }
+
+    static void test() {
+        System.out.println("Static method");
+    }
+}
+```
+
+### 7\. Abstract Class vs Interface
+
+| Abstract class                    | Interface                                 |
+| --------------------------------- | ----------------------------------------- |
+| Uses abstract class               | Uses interface                            |
+| Extended using extends            | Implemented using implements              |
+| Can have constructors             | Cannot have constructors                  |
+| Can have instance variables       | Fields are implicitly public static final |
+| A class can extend only one class | A class can implement multiple interfaces |
+
+### 8\. Real-World Example
+
+Think about a payment system.
+
+* Payment is an interface.
+
+* Google Pay is one implementation.
+
+* PhonePe is another implementation.
+
+* Both provide their own payment implementation.
+
+The user only needs to know how to make a payment, not the internal implementation details.
+
+### 9\. Interview Questions
+
+* What is an interface in Java?
+
+* Why do we use interfaces?
+
+* Can we create an object of an interface?
+
+* Can an interface have a constructor?
+
+* Can a class implement multiple interfaces?
+
+* What is the difference between `extends` and `implements`?
+
+* Can an interface contain a static method?
+
+* What is the difference between an abstract class and an interface?
+
+Next topic: Difference between Abstract Class and Interface (with more examples and interview questions).
