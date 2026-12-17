@@ -4885,3 +4885,193 @@ The user only needs to know how to make a payment, not the internal implementati
 * What is the difference between an abstract class and an interface?
 
 Next topic: Difference between Abstract Class and Interface (with more examples and interview questions).
+
+### 24\. Difference Between Abstract Class and Interface in Java
+
+Both abstract classes and interfaces are used to achieve abstraction in Java, but they have different features and purposes.
+
+### 1\. Abstract Class
+
+An abstract class is a class declared using the `abstract` keyword.
+
+* It can contain abstract methods (without a body).
+
+* It can contain concrete methods (with a body).
+
+* It can have constructors and instance variables.
+
+* We cannot create its object directly.
+
+Example:
+
+```java
+abstract class Animal {
+
+    abstract void sound();
+
+    void eat() {
+        System.out.println("Animal eats food");
+    }
+}
+
+class Dog extends Animal {
+
+    void sound() {
+        System.out.println("Dog barks");
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+
+        Dog d = new Dog();
+
+        d.sound();
+        d.eat();
+    }
+}
+```
+
+Output:
+
+```text
+Dog barks
+Animal eats food
+```
+
+### 2\. Interface
+
+An interface is a blueprint that defines a contract for classes.
+
+* It is declared using the `interface` keyword.
+
+* Its abstract methods must be implemented by the implementing class.
+
+* It cannot have constructors.
+
+* A class can implement multiple interfaces.
+
+Example:
+
+```java
+interface Animal {
+
+    void sound();
+
+    void eat();
+}
+
+class Dog implements Animal {
+
+    public void sound() {
+        System.out.println("Dog barks");
+    }
+
+    public void eat() {
+        System.out.println("Dog eats food");
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+
+        Dog d = new Dog();
+
+        d.sound();
+        d.eat();
+    }
+}
+```
+
+Output:
+
+```text
+Dog barks
+Dog eats food
+```
+
+### 3\. Main Differences
+
+| Abstract class                         | Interface                                              |
+| -------------------------------------- | ------------------------------------------------------ |
+| Uses abstract class                    | Uses interface                                         |
+| Can have abstract and concrete methods | Can have abstract, default, static and private methods |
+| Can have instance variables            | Fields are public static final by default              |
+| Can have constructors                  | Cannot have constructors                               |
+| Can have different access modifiers    | Abstract methods are implicitly public                 |
+| A class can extend only one class      | A class can implement multiple interfaces              |
+| Uses extends                           | Uses implements                                        |
+
+### 4\. When Should We Use Them?
+
+Use an abstract class when:
+
+* Classes share common properties and methods.
+
+* You want to provide some common implementation.
+
+* You need constructors or instance variables.
+
+Example: Car, Bike and Bus can extend a common Vehicle class.
+
+Use an interface when:
+
+* Different classes should follow the same contract.
+
+* You need multiple inheritance of type.
+
+* You want to define common capabilities.
+
+Example: Car and Robot can both implement a `Movable` interface.
+
+### 5\. Important Interview Questions
+
+Q1. Can an abstract class have a constructor?
+
+Yes. An abstract class can have a constructor, which is called when its subclass object is created.
+
+Q2. Can we create an object of an abstract class?
+
+No, but we can create a reference variable of its type.
+
+Q3. Can an abstract class have a normal method?
+
+Yes. It can contain both abstract and concrete methods.
+
+Q4. Can a class extend multiple abstract classes?
+
+No. Java allows a class to extend only one class.
+
+Q5. Can an interface extend another interface?
+
+Yes. An interface can extend one or more interfaces.
+
+Q6. Which one supports multiple inheritance?
+
+Interfaces support multiple inheritance of type because a class can implement multiple interfaces.
+
+### 6\. Quick Practice
+
+1. Which keyword is used to implement an interface?
+
+extends
+
+implements
+
+abstract
+
+2. Can an abstract class have a constructor?
+
+Yes
+
+No
+
+3. Can a class extend two classes?
+
+Yes
+
+No
+
+Check answers
+
+Next topic: Exception Handling in Java.
