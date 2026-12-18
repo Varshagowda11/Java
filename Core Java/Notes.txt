@@ -5075,3 +5075,342 @@ No
 Check answers
 
 Next topic: Exception Handling in Java.
+
+### 25\. Exception Handling in Java
+
+### 1\. What is an Exception?
+
+An exception is an unwanted event or error that occurs during program execution and interrupts the normal flow of the program.
+
+Example:
+
+```java
+class Main {
+    public static void main(String[] args) {
+
+        int a = 10;
+        int b = 0;
+
+        int c = a / b;
+
+        System.out.println(c);
+    }
+}
+```
+
+Output:
+
+```text
+Exception in thread "main" java.lang.ArithmeticException: / by zero
+```
+
+Here, dividing a number by zero causes an exception.
+
+### 2\. Why Do We Use Exception Handling?
+
+Exception handling helps us:
+
+* Avoid abnormal program termination where possible.
+
+* Maintain the normal flow of execution.
+
+* Display meaningful error messages.
+
+* Handle runtime problems safely.
+
+### 3\. Types of Errors in Java
+
+There are three common categories:
+
+| Type               | Meaning                                    |
+| ------------------ | ------------------------------------------ |
+| Compile-time error | Error detected during compilation          |
+| Runtime error      | Error occurring during program execution   |
+| Logical error      | Program runs but produces incorrect output |
+
+Examples:
+
+* Compile-time: Missing semicolon.
+
+* Runtime: Dividing by zero.
+
+* Logical: Using `+` instead of `*` in a calculation.
+
+### 4\. Types of Exceptions
+
+Java exceptions are mainly divided into two types.
+
+### A. Checked Exceptions
+
+Checked exceptions are checked by the compiler.
+
+We must handle them using `try-catch` or declare them using `throws`.
+
+Examples:
+
+* IOException
+
+* SQLException
+
+* FileNotFoundException
+
+* InterruptedException
+
+### B. Unchecked Exceptions
+
+Unchecked exceptions are not checked by the compiler.
+
+They generally occur during runtime.
+
+Examples:
+
+* ArithmeticException
+
+* NullPointerException
+
+* ArrayIndexOutOfBoundsException
+
+* NumberFormatException
+
+### 5\. Exception Hierarchy
+
+Throwable
+
+Error
+
+Serious problems
+
+Exception
+
+Exceptional conditions
+
+RuntimeException
+
+Unchecked exceptions
+
+* Error: Serious problems, such as OutOfMemoryError.
+
+* Exception: Problems that applications may handle.
+
+* RuntimeException: Parent class of many unchecked exceptions.
+
+### 6\. Keywords Used in Exception Handling
+
+Java provides five important keywords:
+
+| Keyword | Purpose                                                                              |
+| ------- | ------------------------------------------------------------------------------------ |
+| try     | Contains code that may cause an exception                                            |
+| catch   | Handles the exception                                                                |
+| finally | Executes whether an exception occurs or not, with some exceptional termination cases |
+| throw   | Explicitly throws an exception                                                       |
+| throws  | Declares possible exceptions in a method signature                                   |
+
+### 7\. try and catch
+
+Example:
+
+```java
+class Main {
+    public static void main(String[] args) {
+
+        try {
+            int a = 10;
+            int b = 0;
+
+            int c = a / b;
+
+            System.out.println(c);
+        }
+        catch (ArithmeticException e) {
+            System.out.println("Cannot divide by zero");
+        }
+
+        System.out.println("Program continues");
+    }
+}
+```
+
+Output:
+
+```text
+Cannot divide by zero
+Program continues
+```
+
+Explanation:
+
+* The `try` block contains risky code.
+
+* Division by zero causes an exception.
+
+* The matching `catch` block handles it.
+
+* The remaining program continues.
+
+### 8\. Multiple Catch Blocks
+
+We can use multiple catch blocks to handle different exceptions.
+
+```java
+class Main {
+    public static void main(String[] args) {
+
+        try {
+            int arr[] = {10, 20, 30};
+
+            System.out.println(arr[5]);
+        }
+        catch (ArithmeticException e) {
+            System.out.println("Arithmetic error");
+        }
+        catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("Array index is invalid");
+        }
+        catch (Exception e) {
+            System.out.println("Some other exception occurred");
+        }
+    }
+}
+```
+
+Output:
+
+```text
+Array index is invalid
+```
+
+Important: Always place more specific exception types before their parent exception types.
+
+### 9\. finally Block
+
+The `finally` block normally executes whether an exception occurs or not.
+
+```java
+class Main {
+    public static void main(String[] args) {
+
+        try {
+            int a = 10 / 2;
+            System.out.println(a);
+        }
+        catch (Exception e) {
+            System.out.println("Exception occurred");
+        }
+        finally {
+            System.out.println("Finally block executed");
+        }
+    }
+}
+```
+
+Output:
+
+```text
+5
+Finally block executed
+```
+
+### 10\. throw Keyword
+
+The `throw` keyword is used to explicitly throw an exception.
+
+```java
+class Main {
+    public static void main(String[] args) {
+
+        int age = 15;
+
+        if (age < 18) {
+            throw new ArithmeticException("Not eligible to vote");
+        }
+
+        System.out.println("Eligible to vote");
+    }
+}
+```
+
+Output:
+
+```text
+Exception in thread "main" java.lang.ArithmeticException: Not eligible to vote
+```
+
+### 11\. throws Keyword
+
+The `throws` keyword declares that a method may throw an exception.
+
+```java
+import java.io.*;
+
+class Main {
+
+    static void readFile() throws IOException {
+        FileReader fr = new FileReader("test.txt");
+        fr.close();
+    }
+
+    public static void main(String[] args) {
+
+        try {
+            readFile();
+        }
+        catch (IOException e) {
+            System.out.println("File error occurred");
+        }
+    }
+}
+```
+
+Here:
+
+* `throws IOException` declares the possible exception.
+
+* `try-catch` handles it in the calling method.
+
+### 12\. throw vs throws
+
+| throw                                 | throws                               |
+| ------------------------------------- | ------------------------------------ |
+| Used to throw an exception            | Used to declare exceptions           |
+| Used inside a method or block         | Used in a method signature           |
+| Followed by an exception object       | Followed by exception class names    |
+| Throws one exception object at a time | Can declare multiple exception types |
+
+### 13\. Important Interview Questions
+
+* What is exception handling?
+
+* What is the difference between checked and unchecked exceptions?
+
+* What is the difference between Error and Exception?
+
+* Can we use try without catch?
+
+* Can we use multiple catch blocks?
+
+* What is the purpose of finally?
+
+* What is the difference between throw and throws?
+
+* Can we create our own exception?
+
+* What is NullPointerException?
+
+* What is ArrayIndexOutOfBoundsException?
+
+### 14\. Practice Programs
+
+Try these programs:
+
+* Handle division by zero using try-catch.
+
+* Handle ArrayIndexOutOfBoundsException.
+
+* Handle NullPointerException.
+
+* Use multiple catch blocks.
+
+* Use try-catch-finally.
+
+Next topic: Custom Exceptions in Java.
