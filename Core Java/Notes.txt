@@ -5414,3 +5414,174 @@ Try these programs:
 * Use try-catch-finally.
 
 Next topic: Custom Exceptions in Java.
+
+### 26\. Custom Exceptions in Java
+
+### 1\. What is a Custom Exception?
+
+A Custom Exception is an exception created by the programmer to handle application-specific errors.
+
+Java provides built-in exceptions like:
+
+* ArithmeticException
+
+* NullPointerException
+
+* IOException
+
+But sometimes we need our own exception based on our requirements. In that case, we create a custom exception.
+
+Example: If a person's age is below 18, we can create our own exception called `InvalidAgeException`.
+
+### 2\. How to Create a Custom Exception?
+
+We generally follow two steps:
+
+* Create a class that extends `Exception` or `RuntimeException`.
+
+* Use `throw` to throw the custom exception.
+
+### 3\. Example of Custom Checked Exception
+
+```java
+class InvalidAgeException extends Exception {
+
+    InvalidAgeException(String message) {
+        super(message);
+    }
+}
+
+class Main {
+
+    static void checkAge(int age) throws InvalidAgeException {
+
+        if (age < 18) {
+            throw new InvalidAgeException("Age is not eligible");
+        } else {
+            System.out.println("Eligible to vote");
+        }
+    }
+
+    public static void main(String[] args) {
+
+        try {
+            checkAge(15);
+        }
+        catch (InvalidAgeException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+}
+```
+
+Output:
+
+```text
+Age is not eligible
+```
+
+### Explanation
+
+* `InvalidAgeException` is our own exception class.
+
+* It extends `Exception`, so it is a checked exception.
+
+* `super(message)` passes the message to the parent `Exception` class.
+
+* `throw` creates and throws our exception.
+
+* `throws` declares that the method may throw this exception.
+
+* `catch` handles the exception.
+
+* `getMessage()` displays the exception message.
+
+### 4\. Custom Unchecked Exception
+
+To create an unchecked custom exception, extend `RuntimeException`.
+
+```java
+class InvalidAmountException extends RuntimeException {
+
+    InvalidAmountException(String message) {
+        super(message);
+    }
+}
+
+class Main {
+
+    public static void main(String[] args) {
+
+        int amount = 500;
+
+        if (amount < 1000) {
+            throw new InvalidAmountException("Minimum amount should be 1000");
+        }
+
+        System.out.println("Amount accepted");
+    }
+}
+```
+
+Output:
+
+```text
+Exception in thread "main" InvalidAmountException: Minimum amount should be 1000
+```
+
+Here, `InvalidAmountException` is unchecked because it extends `RuntimeException`.
+
+### 5\. Checked vs Unchecked Custom Exceptions
+
+| Checked custom exception        | Unchecked custom exception                      |
+| ------------------------------- | ----------------------------------------------- |
+| Extends Exception               | Extends RuntimeException                        |
+| Compiler checks it              | Compiler does not check it                      |
+| Must catch or declare it        | Catching or declaring is optional               |
+| Used for recoverable conditions | Often used for programming or validation errors |
+
+### 6\. Real-World Examples
+
+Custom exceptions can be used in:
+
+* Banking applications – InsufficientBalanceException.
+
+* Student management – InvalidMarksException.
+
+* Login systems – InvalidPasswordException.
+
+* E-commerce – ProductOutOfStockException.
+
+* Payment systems – PaymentFailedException.
+
+### 7\. Important Interview Questions
+
+* What is a custom exception?
+
+* Why do we create custom exceptions?
+
+* How do you create a checked custom exception?
+
+* How do you create an unchecked custom exception?
+
+* What is the difference between `Exception` and `RuntimeException`?
+
+* Can we create our own exception class?
+
+* Why do we use `super(message)` in a custom exception constructor?
+
+### 8\. Practice Program
+
+Create a custom exception called `InsufficientBalanceException`.
+
+Condition:
+
+* Account balance = ₹5,000.
+
+* Withdrawal amount = ₹7,000.
+
+* If withdrawal amount is greater than balance, throw the custom exception.
+
+* Otherwise, print `"Withdrawal successful"`.
+
+Next topic: Java Strings and String Handling.
