@@ -5585,3 +5585,343 @@ Condition:
 * Otherwise, print `"Withdrawal successful"`.
 
 Next topic: Java Strings and String Handling.
+
+### 27\. Strings in Java
+
+### 1\. What is a String?
+
+A String is a sequence of characters enclosed within double quotes.
+
+In Java, String is a predefined class available in the `java.lang` package.
+
+Example:
+
+```java
+String name = "Varsha";
+System.out.println(name);
+```
+
+Output:
+
+```text
+Varsha
+```
+
+Here:
+
+* `String` – Data type (class).
+
+* `name` – Variable name.
+
+* `"Varsha"` – String value.
+
+### 2\. How to Create a String?
+
+There are two main ways to create a String.
+
+1\. Using String Literal
+
+```java
+String s1 = "Java";
+```
+
+2\. Using new Keyword
+
+```java
+String s2 = new String("Java");
+```
+
+Difference:
+
+| String literal                                  | Using new                           |
+| ----------------------------------------------- | ----------------------------------- |
+| Uses String Constant Pool                       | Creates a new String object in heap |
+| Reuses an existing pooled string when available | Creates a new object                |
+| More memory efficient in common cases           | Creates a separate object           |
+
+### 3\. String Constant Pool
+
+String Constant Pool is a special area of heap memory where Java stores and reuses string literals.
+
+Example:
+
+```java
+class Main {
+    public static void main(String[] args) {
+
+        String s1 = "Java";
+        String s2 = "Java";
+
+        System.out.println(s1 == s2);
+    }
+}
+```
+
+Output:
+
+```text
+true
+```
+
+Why?
+
+Both variables refer to the same pooled String object.
+
+Now see this:
+
+```java
+class Main {
+    public static void main(String[] args) {
+
+        String s1 = "Java";
+        String s2 = new String("Java");
+
+        System.out.println(s1 == s2);
+        System.out.println(s1.equals(s2));
+    }
+}
+```
+
+Output:
+
+```text
+false
+true
+```
+
+* `==` compares object references.
+
+* `equals()` compares String contents.
+
+### 4\. String Is Immutable
+
+Immutable means we cannot change the original String object after it is created.
+
+Example:
+
+```java
+class Main {
+    public static void main(String[] args) {
+
+        String s = "Java";
+
+        s.concat(" Programming");
+
+        System.out.println(s);
+    }
+}
+```
+
+Output:
+
+```text
+Java
+```
+
+Why?
+
+`concat()` creates a new String. It does not modify the original String.
+
+To store the new String:
+
+```java
+String s = "Java";
+
+s = s.concat(" Programming");
+
+System.out.println(s);
+```
+
+Output:
+
+```text
+Java Programming
+```
+
+### 5\. Important String Methods
+
+| Method             | Purpose                                                    |
+| ------------------ | ---------------------------------------------------------- |
+| length()           | Returns number of characters                               |
+| charAt(index)      | Returns character at given index                           |
+| toUpperCase()      | Converts to uppercase                                      |
+| toLowerCase()      | Converts to lowercase                                      |
+| equals()           | Compares contents                                          |
+| equalsIgnoreCase() | Compares ignoring case                                     |
+| concat()           | Joins strings                                              |
+| contains()         | Checks whether text exists                                 |
+| startsWith()       | Checks starting characters                                 |
+| endsWith()         | Checks ending characters                                   |
+| substring()        | Extracts part of a string                                  |
+| indexOf()          | Returns first matching index                               |
+| lastIndexOf()      | Returns last matching index                                |
+| trim()             | Removes leading and trailing spaces                        |
+| replace()          | Replaces characters or text                                |
+| isEmpty()          | Checks whether length is zero                              |
+| isBlank()          | Checks whether string contains only whitespace or is empty |
+
+### 6\. Examples of String Methods
+
+```java
+class Main {
+    public static void main(String[] args) {
+
+        String s = "Hello Java";
+
+        System.out.println(s.length());
+        System.out.println(s.charAt(0));
+        System.out.println(s.toUpperCase());
+        System.out.println(s.toLowerCase());
+        System.out.println(s.contains("Java"));
+        System.out.println(s.substring(0, 5));
+        System.out.println(s.indexOf("J"));
+    }
+}
+```
+
+Output:
+
+```text
+10
+H
+HELLO JAVA
+hello java
+true
+Hello
+6
+```
+
+### 7\. Difference Between `==` and `equals()`
+
+This is a very important interview question.
+
+```java
+String s1 = "Java";
+String s2 = new String("Java");
+
+System.out.println(s1 == s2);
+System.out.println(s1.equals(s2));
+```
+
+Output:
+
+```text
+false
+true
+```
+
+| ==                                                 | equals()                     |
+| -------------------------------------------------- | ---------------------------- |
+| Compares references for objects                    | Compares contents for String |
+| Checks whether references point to the same object | Checks whether text is equal |
+
+### 8\. String vs StringBuffer vs StringBuilder
+
+Java provides three important classes for working with strings.
+
+String
+
+Immutable
+
+Once created, its content cannot be changed.
+
+StringBuffer
+
+Mutable and synchronized
+
+Its content can change; methods are synchronized, making it thread-safe.
+
+StringBuilder
+
+Mutable and not synchronized
+
+Its content can change; generally faster than StringBuffer in single-threaded use.
+
+### Example
+
+```java
+class Main {
+    public static void main(String[] args) {
+
+        StringBuffer sb = new StringBuffer("Java");
+        sb.append(" Programming");
+
+        System.out.println(sb);
+
+        StringBuilder sb1 = new StringBuilder("Hello");
+        sb1.append(" World");
+
+        System.out.println(sb1);
+    }
+}
+```
+
+Output:
+
+```text
+Java Programming
+Hello World
+```
+
+### 9\. Difference Table
+
+| Feature                                | String         | StringBuffer                      | StringBuilder  |
+| -------------------------------------- | -------------- | --------------------------------- | -------------- |
+| Mutable                                | No             | Yes                               | Yes            |
+| Thread-safe                            | Immutable      | Yes                               | No             |
+| Synchronized methods                   | No             | Yes                               | No             |
+| Performance for repeated modifications | Less efficient | Usually slower than StringBuilder | Usually faster |
+
+### 10\. Important Interview Questions
+
+* What is String in Java?
+
+* Why is String immutable?
+
+* What is String Constant Pool?
+
+* Difference between `==` and `equals()`?
+
+* Difference between String, StringBuffer and StringBuilder?
+
+* Can we create String using `new`?
+
+* What is the difference between `equals()` and `equalsIgnoreCase()`?
+
+* What does `substring()` do?
+
+* Is String a primitive or non-primitive data type?
+
+* Which package contains the String class?
+
+### 11\. Practice Questions
+
+Try predicting the output:
+
+Question 1
+
+```java
+String s = "Java";
+s.concat("Developer");
+System.out.println(s);
+```
+
+Question 2
+
+```java
+String s1 = "Hello";
+String s2 = "Hello";
+
+System.out.println(s1 == s2);
+System.out.println(s1.equals(s2));
+```
+
+Question 3
+
+```java
+String s = "Programming";
+System.out.println(s.length());
+System.out.println(s.charAt(3));
+```
+
+Next topic: String Handling Programs in Java (Reverse String, Palindrome, Anagram, Vowels, Character Frequency and more).
