@@ -5925,3 +5925,339 @@ System.out.println(s.charAt(3));
 ```
 
 Next topic: String Handling Programs in Java (Reverse String, Palindrome, Anagram, Vowels, Character Frequency and more).
+
+### 28\. String Handling Programs in Java
+
+String programs are very important for Java interviews and coding rounds. Let's learn them one by one with simple logic.
+
+### 1\. Reverse a String
+
+Question: Reverse the given string without using built-in reverse methods.
+
+```java
+class Main {
+    public static void main(String[] args) {
+
+        String s = "Java";
+        String rev = "";
+
+        for (int i = s.length() - 1; i >= 0; i--) {
+            rev = rev + s.charAt(i);
+        }
+
+        System.out.println(rev);
+    }
+}
+```
+
+Output:
+
+```text
+avaJ
+```
+
+Logic: Start from the last character and add each character to the new String.
+
+### 2\. Check Palindrome String
+
+Question: Check whether a String reads the same forward and backward.
+
+```java
+class Main {
+    public static void main(String[] args) {
+
+        String s = "madam";
+        String rev = "";
+
+        for (int i = s.length() - 1; i >= 0; i--) {
+            rev = rev + s.charAt(i);
+        }
+
+        if (s.equals(rev)) {
+            System.out.println("Palindrome");
+        } else {
+            System.out.println("Not Palindrome");
+        }
+    }
+}
+```
+
+Output:
+
+```text
+Palindrome
+```
+
+### 3\. Count Vowels and Consonants
+
+Question: Count the number of vowels and consonants in a String.
+
+```java
+class Main {
+    public static void main(String[] args) {
+
+        String s = "Java";
+        int vowels = 0;
+        int consonants = 0;
+
+        for (int i = 0; i < s.length(); i++) {
+
+            char ch = Character.toLowerCase(s.charAt(i));
+
+            if (ch >= 'a' && ch <= 'z') {
+
+                if (ch == 'a' || ch == 'e' || ch == 'i' ||
+                    ch == 'o' || ch == 'u') {
+                    vowels++;
+                } else {
+                    consonants++;
+                }
+            }
+        }
+
+        System.out.println("Vowels: " + vowels);
+        System.out.println("Consonants: " + consonants);
+    }
+}
+```
+
+Output:
+
+```text
+Vowels: 2
+Consonants: 2
+```
+
+### 4\. Count Number of Characters
+
+Question: Count the total number of characters in a String.
+
+```java
+class Main {
+    public static void main(String[] args) {
+
+        String s = "Java Developer";
+
+        int count = 0;
+
+        for (int i = 0; i < s.length(); i++) {
+            if (s.charAt(i) != ' ') {
+                count++;
+            }
+        }
+
+        System.out.println(count);
+    }
+}
+```
+
+Output:
+
+```text
+13
+```
+
+Here, spaces are not included.
+
+### 5\. Count Words in a String
+
+```java
+class Main {
+    public static void main(String[] args) {
+
+        String s = "Java is easy to learn";
+
+        String words[] = s.trim().split("\\s+");
+
+        System.out.println("Words: " + words.length);
+    }
+}
+```
+
+Output:
+
+```text
+Words: 5
+```
+
+### 6\. Remove Spaces from a String
+
+```java
+class Main {
+    public static void main(String[] args) {
+
+        String s = "Java is easy";
+
+        String result = s.replace(" ", "");
+
+        System.out.println(result);
+    }
+}
+```
+
+Output:
+
+```text
+Javaiseasy
+```
+
+### 7\. Count Frequency of a Character
+
+Question: Count how many times the character `a` occurs.
+
+```java
+class Main {
+    public static void main(String[] args) {
+
+        String s = "banana";
+        char ch = 'a';
+
+        int count = 0;
+
+        for (int i = 0; i < s.length(); i++) {
+
+            if (s.charAt(i) == ch) {
+                count++;
+            }
+        }
+
+        System.out.println(count);
+    }
+}
+```
+
+Output:
+
+```text
+3
+```
+
+### 8\. Check Anagram Strings
+
+Question: Check whether two strings contain the same characters with the same frequencies, regardless of order.
+
+Example: `listen` and `silent`.
+
+```java
+import java.util.Arrays;
+
+class Main {
+    public static void main(String[] args) {
+
+        String s1 = "listen";
+        String s2 = "silent";
+
+        char a[] = s1.toCharArray();
+        char b[] = s2.toCharArray();
+
+        Arrays.sort(a);
+        Arrays.sort(b);
+
+        if (Arrays.equals(a, b)) {
+            System.out.println("Anagram");
+        } else {
+            System.out.println("Not Anagram");
+        }
+    }
+}
+```
+
+Output:
+
+```text
+Anagram
+```
+
+### 9\. Find Duplicate Characters
+
+```java
+class Main {
+    public static void main(String[] args) {
+
+        String s = "programming";
+
+        for (int i = 0; i < s.length(); i++) {
+
+            int count = 0;
+
+            for (int j = 0; j < s.length(); j++) {
+
+                if (s.charAt(i) == s.charAt(j)) {
+                    count++;
+                }
+            }
+
+            if (count > 1) {
+                boolean alreadyPrinted = false;
+
+                for (int k = 0; k < i; k++) {
+                    if (s.charAt(i) == s.charAt(k)) {
+                        alreadyPrinted = true;
+                        break;
+                    }
+                }
+
+                if (!alreadyPrinted) {
+                    System.out.println(s.charAt(i));
+                }
+            }
+        }
+    }
+}
+```
+
+Output:
+
+```text
+r
+g
+m
+```
+
+### 10\. Convert String to Character Array
+
+```java
+class Main {
+    public static void main(String[] args) {
+
+        String s = "Java";
+
+        char arr[] = s.toCharArray();
+
+        for (int i = 0; i < arr.length; i++) {
+            System.out.println(arr[i]);
+        }
+    }
+}
+```
+
+Output:
+
+```text
+J
+a
+v
+a
+```
+
+### Important interview practice
+
+Try these yourself:
+
+* Reverse a String without using a second String variable.
+
+* Find the first non-repeating character.
+
+* Find the first repeating character.
+
+* Count uppercase and lowercase letters.
+
+* Remove duplicate characters from a String.
+
+* Check whether a String contains only digits.
+
+* Find the largest word in a sentence.
+
+* Reverse each word in a sentence.
+
+Next topic: Arrays in Java.
