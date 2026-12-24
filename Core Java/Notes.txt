@@ -6617,3 +6617,406 @@ for (int i = 0; i < arr.length; i++) {
 
 Next topic: Array Handling Programs in Java – Sum, Maximum, Minimum, Reverse, Duplicate Elements, Sorting and Searching.
 Next topic: Arrays in Java.
+
+### 30\. Array Handling Programs in Java
+
+Array programs are very important for Java interviews and coding rounds. Let's learn them with simple logic.
+
+### 1\. Print All Array Elements
+
+```java
+class Main {
+    public static void main(String[] args) {
+
+        int arr[] = {10, 20, 30, 40, 50};
+
+        for (int i = 0; i < arr.length; i++) {
+            System.out.println(arr[i]);
+        }
+    }
+}
+```
+
+Output:
+
+```text
+10
+20
+30
+40
+50
+```
+
+### 2\. Find the Sum of Array Elements
+
+```java
+class Main {
+    public static void main(String[] args) {
+
+        int arr[] = {10, 20, 30, 40};
+
+        int sum = 0;
+
+        for (int i = 0; i < arr.length; i++) {
+            sum = sum + arr[i];
+        }
+
+        System.out.println("Sum: " + sum);
+    }
+}
+```
+
+Output:
+
+```text
+Sum: 100
+```
+
+### 3\. Find the Average of Array Elements
+
+```java
+class Main {
+    public static void main(String[] args) {
+
+        int arr[] = {10, 20, 30, 40};
+
+        int sum = 0;
+
+        for (int i = 0; i < arr.length; i++) {
+            sum = sum + arr[i];
+        }
+
+        double avg = (double) sum / arr.length;
+
+        System.out.println("Average: " + avg);
+    }
+}
+```
+
+Output:
+
+```text
+Average: 25.0
+```
+
+### 4\. Find the Largest Element
+
+```java
+class Main {
+    public static void main(String[] args) {
+
+        int arr[] = {10, 50, 30, 80, 20};
+
+        int max = arr[0];
+
+        for (int i = 1; i < arr.length; i++) {
+
+            if (arr[i] > max) {
+                max = arr[i];
+            }
+        }
+
+        System.out.println("Largest: " + max);
+    }
+}
+```
+
+Output:
+
+```text
+Largest: 80
+```
+
+### 5\. Find the Smallest Element
+
+```java
+class Main {
+    public static void main(String[] args) {
+
+        int arr[] = {10, 50, 30, 80, 20};
+
+        int min = arr[0];
+
+        for (int i = 1; i < arr.length; i++) {
+
+            if (arr[i] < min) {
+                min = arr[i];
+            }
+        }
+
+        System.out.println("Smallest: " + min);
+    }
+}
+```
+
+Output:
+
+```text
+Smallest: 10
+```
+
+### 6\. Reverse an Array
+
+```java
+class Main {
+    public static void main(String[] args) {
+
+        int arr[] = {10, 20, 30, 40, 50};
+
+        for (int i = arr.length - 1; i >= 0; i--) {
+            System.out.print(arr[i] + " ");
+        }
+    }
+}
+```
+
+Output:
+
+```text
+50 40 30 20 10
+```
+
+### 7\. Find Even and Odd Numbers
+
+```java
+class Main {
+    public static void main(String[] args) {
+
+        int arr[] = {10, 15, 20, 25, 30};
+
+        for (int i = 0; i < arr.length; i++) {
+
+            if (arr[i] % 2 == 0) {
+                System.out.println(arr[i] + " is Even");
+            } else {
+                System.out.println(arr[i] + " is Odd");
+            }
+        }
+    }
+}
+```
+
+Output:
+
+```text
+10 is Even
+15 is Odd
+20 is Even
+25 is Odd
+30 is Even
+```
+
+### 8\. Search an Element in an Array (Linear Search)
+
+Question: Find whether the given element exists in the array.
+
+```java
+class Main {
+    public static void main(String[] args) {
+
+        int arr[] = {10, 20, 30, 40, 50};
+
+        int key = 30;
+        boolean found = false;
+
+        for (int i = 0; i < arr.length; i++) {
+
+            if (arr[i] == key) {
+                found = true;
+                break;
+            }
+        }
+
+        if (found) {
+            System.out.println("Element Found");
+        } else {
+            System.out.println("Element Not Found");
+        }
+    }
+}
+```
+
+Output:
+
+```text
+Element Found
+```
+
+### 9\. Count Duplicate Elements
+
+Question: Count how many times a particular element occurs.
+
+```java
+class Main {
+    public static void main(String[] args) {
+
+        int arr[] = {10, 20, 10, 30, 10};
+
+        int key = 10;
+        int count = 0;
+
+        for (int i = 0; i < arr.length; i++) {
+
+            if (arr[i] == key) {
+                count++;
+            }
+        }
+
+        System.out.println("Count: " + count);
+    }
+}
+```
+
+Output:
+
+```text
+Count: 3
+```
+
+### 10\. Sort an Array in Ascending Order
+
+```java
+import java.util.Arrays;
+
+class Main {
+    public static void main(String[] args) {
+
+        int arr[] = {50, 20, 40, 10, 30};
+
+        Arrays.sort(arr);
+
+        System.out.println(Arrays.toString(arr));
+    }
+}
+```
+
+Output:
+
+```text
+[10, 20, 30, 40, 50]
+```
+
+### 11\. Find the Second Largest Element
+
+This example finds the second largest distinct element.
+
+```java
+class Main {
+    public static void main(String[] args) {
+
+        int arr[] = {10, 50, 30, 80, 20};
+
+        int largest = Integer.MIN_VALUE;
+        int second = Integer.MIN_VALUE;
+
+        for (int i = 0; i < arr.length; i++) {
+
+            if (arr[i] > largest) {
+                second = largest;
+                largest = arr[i];
+            }
+            else if (arr[i] > second && arr[i] != largest) {
+                second = arr[i];
+            }
+        }
+
+        if (second == Integer.MIN_VALUE) {
+            System.out.println("Second largest does not exist");
+        } else {
+            System.out.println("Second largest: " + second);
+        }
+    }
+}
+```
+
+Output:
+
+```text
+Second largest: 50
+```
+
+### 12\. Merge Two Arrays
+
+```java
+import java.util.Arrays;
+
+class Main {
+    public static void main(String[] args) {
+
+        int a[] = {10, 20, 30};
+        int b[] = {40, 50, 60};
+
+        int c[] = new int[a.length + b.length];
+
+        for (int i = 0; i < a.length; i++) {
+            c[i] = a[i];
+        }
+
+        for (int i = 0; i < b.length; i++) {
+            c[a.length + i] = b[i];
+        }
+
+        System.out.println(Arrays.toString(c));
+    }
+}
+```
+
+Output:
+
+```text
+[10, 20, 30, 40, 50, 60]
+```
+
+### 13\. Important Interview Practice Questions
+
+Try these next:
+
+* Find the second smallest element.
+
+* Remove duplicate elements from an array.
+
+* Find the missing number from 1 to N.
+
+* Move all zeros to the end.
+
+* Find common elements between two arrays.
+
+* Find the frequency of every element.
+
+* Rotate an array to the left by one position.
+
+* Rotate an array to the right by one position.
+
+* Check whether an array is sorted.
+
+* Find two elements whose sum equals a target.
+
+### 14\. Quick Practice Test
+
+1. What is the index of the first array element?
+
+0
+
+1
+
+-1
+
+2. Which property gives the array size?
+
+length()
+
+length
+
+size()
+
+3. Which method sorts an integer array?
+
+Arrays.sort()
+
+Arrays.reverse()
+
+Arrays.length()
+
+Submit answers
+
+Next topic: Searching and Sorting Algorithms in Java – Linear Search, Binary Search, Bubble Sort, Selection Sort and Insertion Sort.
