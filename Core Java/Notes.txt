@@ -7020,3 +7020,328 @@ Arrays.length()
 Submit answers
 
 Next topic: Searching and Sorting Algorithms in Java – Linear Search, Binary Search, Bubble Sort, Selection Sort and Insertion Sort.
+
+### 31\. Searching and Sorting Algorithms in Java
+
+Searching and sorting are important topics in Java interviews, coding rounds and DSA.
+
+There are two main operations:
+
+* Searching: Finding an element in an array.
+
+* Sorting: Arranging elements in ascending or descending order.
+
+### Part 1: Searching Algorithms
+
+### 1\. Linear Search
+
+Definition: Linear Search checks each element one by one until the required element is found.
+
+Example: Find `30` in the array.
+
+```java
+class Main {
+    public static void main(String[] args) {
+
+        int arr[] = {10, 20, 30, 40, 50};
+        int key = 30;
+
+        for (int i = 0; i < arr.length; i++) {
+
+            if (arr[i] == key) {
+                System.out.println("Element found at index " + i);
+                break;
+            }
+        }
+    }
+}
+```
+
+Output:
+
+```text
+Element found at index 2
+```
+
+How it works:
+
+* Check 10 → Not found.
+
+* Check 20 → Not found.
+
+* Check 30 → Found.
+
+* Stop searching.
+
+Time complexity: O(n)
+
+* Best case: O(1)
+
+* Worst case: O(n)
+
+* Works on sorted and unsorted arrays.
+
+### 2\. Binary Search
+
+Definition: Binary Search repeatedly divides a sorted array into two halves to find an element.
+
+Important: Array must be sorted.
+
+Example: Find `40`.
+
+```java
+class Main {
+    public static void main(String[] args) {
+
+        int arr[] = {10, 20, 30, 40, 50};
+        int key = 40;
+
+        int low = 0;
+        int high = arr.length - 1;
+
+        while (low <= high) {
+
+            int mid = (low + high) / 2;
+
+            if (arr[mid] == key) {
+                System.out.println("Element found at index " + mid);
+                break;
+            }
+            else if (arr[mid] < key) {
+                low = mid + 1;
+            }
+            else {
+                high = mid - 1;
+            }
+        }
+    }
+}
+```
+
+Output:
+
+```text
+Element found at index 3
+```
+
+How it works:
+
+Array: `{10, 20, 30, 40, 50}`
+
+* Middle element = 30.
+
+* 40 is greater than 30, so search the right half.
+
+* Middle of remaining part = 40.
+
+* Element found!
+
+Time complexity: O(log n)
+
+* Best case: O(1)
+
+* Worst case: O(log n)
+
+### Linear Search vs Binary Search
+
+| Linear Search             | Binary Search                          |
+| ------------------------- | -------------------------------------- |
+| Checks one by one         | Divides array into halves              |
+| Sorted array not required | Sorted array required                  |
+| O(n) worst case           | O(log n) worst case                    |
+| Simple implementation     | More efficient for large sorted arrays |
+
+### Part 2: Sorting Algorithms
+
+### 3\. Bubble Sort
+
+Definition: Bubble Sort compares adjacent elements and swaps them if they are in the wrong order.
+
+Example:
+
+`{5, 3, 2, 4}`
+
+After sorting:
+
+`{2, 3, 4, 5}`
+
+Program:
+
+```java
+class Main {
+    public static void main(String[] args) {
+
+        int arr[] = {5, 3, 2, 4};
+
+        for (int i = 0; i < arr.length - 1; i++) {
+
+            for (int j = 0; j < arr.length - 1 - i; j++) {
+
+                if (arr[j] > arr[j + 1]) {
+
+                    int temp = arr[j];
+                    arr[j] = arr[j + 1];
+                    arr[j + 1] = temp;
+                }
+            }
+        }
+
+        for (int i = 0; i < arr.length; i++) {
+            System.out.print(arr[i] + " ");
+        }
+    }
+}
+```
+
+Output:
+
+```text
+2 3 4 5
+```
+
+Remember: Bubble Sort compares neighbouring elements.
+
+(average and worst case).
+
+### 4\. Selection Sort
+
+Definition: Selection Sort finds the smallest element and places it at the correct position.
+
+Example:
+
+`{5, 3, 2, 4}`
+
+Program:
+
+```java
+class Main {
+    public static void main(String[] args) {
+
+        int arr[] = {5, 3, 2, 4};
+
+        for (int i = 0; i < arr.length - 1; i++) {
+
+            int min = i;
+
+            for (int j = i + 1; j < arr.length; j++) {
+
+                if (arr[j] < arr[min]) {
+                    min = j;
+                }
+            }
+
+            int temp = arr[i];
+            arr[i] = arr[min];
+            arr[min] = temp;
+        }
+
+        for (int i = 0; i < arr.length; i++) {
+            System.out.print(arr[i] + " ");
+        }
+    }
+}
+```
+
+Output:
+
+```text
+2 3 4 5
+```
+
+Remember: Selection Sort selects the minimum element in each pass.
+
+Time complexity: O(n²)
+
+### 5\. Insertion Sort
+
+Definition: Insertion Sort takes one element at a time and inserts it into its correct position in the already sorted part.
+
+Example:
+
+`{5, 3, 2, 4}`
+
+Program:
+
+```java
+class Main {
+    public static void main(String[] args) {
+
+        int arr[] = {5, 3, 2, 4};
+
+        for (int i = 1; i < arr.length; i++) {
+
+            int key = arr[i];
+            int j = i - 1;
+
+            while (j >= 0 && arr[j] > key) {
+
+                arr[j + 1] = arr[j];
+                j--;
+            }
+
+            arr[j + 1] = key;
+        }
+
+        for (int i = 0; i < arr.length; i++) {
+            System.out.print(arr[i] + " ");
+        }
+    }
+}
+```
+
+Output:
+
+```text
+2 3 4 5
+```
+
+Remember: Insertion Sort works like arranging playing cards in your hand.
+
+(average and worst case).
+
+### 6\. Sorting Algorithms Comparison
+
+| Algorithm               | Best case | Average case | Worst case |
+| ----------------------- | --------- | ------------ | ---------- |
+| Bubble Sort (optimized) | O(n)      | O(n²)        | O(n²)      |
+| Selection Sort          | O(n²)     | O(n²)        | O(n²)      |
+| Insertion Sort          | O(n)      | O(n²)        | O(n²)      |
+| Binary Search           | O(1)      | O(log n)     | O(log n)   |
+
+### 7\. Important Interview Questions
+
+* What is searching?
+
+* What is sorting?
+
+* Difference between Linear Search and Binary Search?
+
+* Why does Binary Search require a sorted array?
+
+* What is Bubble Sort?
+
+* What is Selection Sort?
+
+* What is Insertion Sort?
+
+* Which sorting algorithm is suitable for nearly sorted arrays?
+
+* What is time complexity?
+
+* What is the difference between O(n) and O(log n)?
+
+### 8\. Practice Programs
+
+Try these five programs:
+
+* Implement Linear Search and return `true` or `false`.
+
+* Implement Binary Search.
+
+* Sort an array using Bubble Sort.
+
+* Sort an array in descending order.
+
+* Find the position of an element using Binary Search.
+
+Next topic: Java Collections Framework – List, ArrayList, LinkedList, Set, HashSet and Map.
