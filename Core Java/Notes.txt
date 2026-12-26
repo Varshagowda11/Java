@@ -7345,3 +7345,574 @@ Try these five programs:
 * Find the position of an element using Binary Search.
 
 Next topic: Java Collections Framework – List, ArrayList, LinkedList, Set, HashSet and Map.
+
+### 32\. Java Collections Framework (JCF)
+
+The Java Collections Framework is a collection of classes and interfaces used to store, manage and manipulate groups of objects.
+
+For example, if we want to store 100 student names, instead of creating 100 variables, we can use collections.
+
+### 1\. Why Do We Use Collections?
+
+* To store multiple objects.
+
+* To add and remove elements dynamically.
+
+* To search and sort elements.
+
+* To reduce coding effort.
+
+* To manage data efficiently.
+
+### 2\. Collections Framework Hierarchy
+
+Iterable
+
+Collection
+
+List
+
+Set
+
+Queue
+
+Map is a separate part of the Collections Framework, not a child of Collection.
+
+Map
+
+Stores key-value pairs.
+
+The four important interfaces are:
+
+* List
+
+* Set
+
+* Queue
+
+* Map
+
+### 3\. List Interface
+
+A List is an ordered collection that allows duplicate elements.
+
+Important features:
+
+* Maintains insertion order.
+
+* Allows duplicate values.
+
+* Allows index-based access.
+
+* Can store null values in common implementations such as ArrayList.
+
+List has two commonly used implementations:
+
+* ArrayList
+
+* LinkedList
+
+### A. ArrayList
+
+ArrayList uses a dynamic array to store elements.
+
+Example:
+
+```java
+import java.util.ArrayList;
+
+class Main {
+    public static void main(String[] args) {
+
+        ArrayList<String> names = new ArrayList<>();
+
+        names.add("Varsha");
+        names.add("Rahul");
+        names.add("Priya");
+        names.add("Varsha");
+
+        System.out.println(names);
+    }
+}
+```
+
+Output:
+
+```text
+[Varsha, Rahul, Priya, Varsha]
+```
+
+### Important ArrayList Methods
+
+| Method     | Purpose                       |
+| ---------- | ----------------------------- |
+| add()      | Adds an element               |
+| get()      | Gets an element by index      |
+| set()      | Updates an element            |
+| remove()   | Removes an element            |
+| size()     | Returns number of elements    |
+| contains() | Checks whether element exists |
+| clear()    | Removes all elements          |
+
+Example using methods:
+
+```java
+import java.util.ArrayList;
+
+class Main {
+    public static void main(String[] args) {
+
+        ArrayList<Integer> list = new ArrayList<>();
+
+        list.add(10);
+        list.add(20);
+        list.add(30);
+
+        System.out.println(list.get(1));
+
+        list.set(1, 50);
+
+        System.out.println(list);
+
+        list.remove(0);
+
+        System.out.println(list);
+        System.out.println(list.size());
+    }
+}
+```
+
+Output:
+
+```text
+20
+[10, 50, 30]
+[50, 30]
+2
+```
+
+### B. LinkedList
+
+LinkedList stores elements as nodes connected through links.
+
+* Maintains insertion order.
+
+* Allows duplicates.
+
+* Supports insertion and deletion efficiently in suitable positions.
+
+* Can work as both a List and a Queue.
+
+Example:
+
+```java
+import java.util.LinkedList;
+
+class Main {
+    public static void main(String[] args) {
+
+        LinkedList<Integer> list = new LinkedList<>();
+
+        list.add(10);
+        list.add(20);
+        list.add(30);
+
+        list.addFirst(5);
+        list.addLast(40);
+
+        System.out.println(list);
+    }
+}
+```
+
+Output:
+
+```text
+[5, 10, 20, 30, 40]
+```
+
+### ArrayList vs LinkedList
+
+| ArrayList                                    | LinkedList                             |
+| -------------------------------------------- | -------------------------------------- |
+| Uses a dynamic array                         | Uses linked nodes                      |
+| Fast random access                           | Slower random access                   |
+| Insertion in the middle may require shifting | Insertion at a known node is efficient |
+| Generally uses less memory                   | Generally uses more memory             |
+
+### 4\. Set Interface
+
+A Set is a collection that does not allow duplicate elements.
+
+Important features:
+
+* Does not allow duplicate elements.
+
+* Does not provide index-based access.
+
+* Ordering depends on the implementation.
+
+Common implementations:
+
+* HashSet
+
+* LinkedHashSet
+
+* TreeSet
+
+### A. HashSet
+
+HashSet stores unique elements and does not guarantee insertion order.
+
+```java
+import java.util.HashSet;
+
+class Main {
+    public static void main(String[] args) {
+
+        HashSet<Integer> set = new HashSet<>();
+
+        set.add(10);
+        set.add(20);
+        set.add(30);
+        set.add(10);
+
+        System.out.println(set);
+    }
+}
+```
+
+Possible output:
+
+```text
+[20, 10, 30]
+```
+
+The order can vary.
+
+Notice that duplicate `10` is stored only once.
+
+### B. LinkedHashSet
+
+LinkedHashSet maintains insertion order and does not allow duplicates.
+
+```java
+import java.util.LinkedHashSet;
+
+class Main {
+    public static void main(String[] args) {
+
+        LinkedHashSet<Integer> set = new LinkedHashSet<>();
+
+        set.add(10);
+        set.add(20);
+        set.add(30);
+        set.add(10);
+
+        System.out.println(set);
+    }
+}
+```
+
+Output:
+
+```text
+[10, 20, 30]
+```
+
+### C. TreeSet
+
+TreeSet stores unique elements in sorted order.
+
+```java
+import java.util.TreeSet;
+
+class Main {
+    public static void main(String[] args) {
+
+        TreeSet<Integer> set = new TreeSet<>();
+
+        set.add(50);
+        set.add(20);
+        set.add(40);
+        set.add(10);
+
+        System.out.println(set);
+    }
+}
+```
+
+Output:
+
+```text
+[10, 20, 40, 50]
+```
+
+### HashSet vs LinkedHashSet vs TreeSet
+
+| HashSet                   | LinkedHashSet             | TreeSet                       |
+| ------------------------- | ------------------------- | ----------------------------- |
+| No guaranteed order       | Maintains insertion order | Maintains sorted order        |
+| No duplicates             | No duplicates             | No duplicates                 |
+| Generally fast operations | Slightly more overhead    | Generally O(log n) operations |
+| Allows one null           | Allows one null           | Normally does not allow null  |
+
+### 5\. Queue Interface
+
+A Queue generally follows FIFO (First In, First Out).
+
+Example: People standing in a ticket counter queue.
+
+The person who comes first gets served first.
+
+Example:
+
+```java
+import java.util.LinkedList;
+import java.util.Queue;
+
+class Main {
+    public static void main(String[] args) {
+
+        Queue<Integer> q = new LinkedList<>();
+
+        q.add(10);
+        q.add(20);
+        q.add(30);
+
+        System.out.println(q);
+
+        System.out.println(q.poll());
+
+        System.out.println(q);
+    }
+}
+```
+
+Output:
+
+```text
+[10, 20, 30]
+10
+[20, 30]
+```
+
+### Important Queue Methods
+
+| Method   | Purpose                                        |
+| -------- | ---------------------------------------------- |
+| add()    | Inserts an element                             |
+| offer()  | Inserts an element                             |
+| poll()   | Removes and returns the head, or null if empty |
+| peek()   | Returns the head without removing it           |
+| remove() | Removes the head; throws exception if empty    |
+
+### 6\. Map Interface
+
+A Map stores data in key-value pairs.
+
+Example:
+
+| Key | Value  |
+| --- | ------ |
+| 101 | Varsha |
+| 102 | Rahul  |
+| 103 | Priya  |
+
+Important features:
+
+* Keys must be unique.
+
+* Values can be duplicated.
+
+* Each key maps to one value.
+
+* Map is not a child of the Collection interface.
+
+Common implementations:
+
+* HashMap
+
+* LinkedHashMap
+
+* TreeMap
+
+### A. HashMap
+
+HashMap stores key-value pairs and does not guarantee insertion order.
+
+```java
+import java.util.HashMap;
+
+class Main {
+    public static void main(String[] args) {
+
+        HashMap<Integer, String> map = new HashMap<>();
+
+        map.put(101, "Varsha");
+        map.put(102, "Rahul");
+        map.put(103, "Priya");
+
+        System.out.println(map);
+
+        System.out.println(map.get(101));
+    }
+}
+```
+
+Output:
+
+```text
+{101=Varsha, 102=Rahul, 103=Priya}
+Varsha
+```
+
+### B. LinkedHashMap
+
+Maintains insertion order.
+
+```java
+import java.util.LinkedHashMap;
+
+class Main {
+    public static void main(String[] args) {
+
+        LinkedHashMap<Integer, String> map = new LinkedHashMap<>();
+
+        map.put(101, "Varsha");
+        map.put(102, "Rahul");
+        map.put(103, "Priya");
+
+        System.out.println(map);
+    }
+}
+```
+
+Output:
+
+```text
+{101=Varsha, 102=Rahul, 103=Priya}
+```
+
+### C. TreeMap
+
+Stores entries sorted by keys.
+
+```java
+import java.util.TreeMap;
+
+class Main {
+    public static void main(String[] args) {
+
+        TreeMap<Integer, String> map = new TreeMap<>();
+
+        map.put(103, "Priya");
+        map.put(101, "Varsha");
+        map.put(102, "Rahul");
+
+        System.out.println(map);
+    }
+}
+```
+
+Output:
+
+```text
+{101=Varsha, 102=Rahul, 103=Priya}
+```
+
+### Important Map Methods
+
+| Method          | Purpose                          |
+| --------------- | -------------------------------- |
+| put()           | Adds or updates a key-value pair |
+| get()           | Gets value using key             |
+| remove()        | Removes an entry                 |
+| containsKey()   | Checks whether key exists        |
+| containsValue() | Checks whether value exists      |
+| keySet()        | Returns all keys                 |
+| values()        | Returns all values               |
+| size()          | Returns number of entries        |
+
+### 7\. Complete Collections Comparison
+
+| Interface | Implementation | Duplicates  | Ordering            |
+| --------- | -------------- | ----------- | ------------------- |
+| List      | ArrayList      | Allowed     | Insertion order     |
+| List      | LinkedList     | Allowed     | Insertion order     |
+| Set       | HashSet        | Not allowed | No guaranteed order |
+| Set       | LinkedHashSet  | Not allowed | Insertion order     |
+| Set       | TreeSet        | Not allowed | Sorted order        |
+| Map       | HashMap        | Unique keys | No guaranteed order |
+| Map       | LinkedHashMap  | Unique keys | Insertion order     |
+| Map       | TreeMap        | Unique keys | Sorted keys         |
+
+### 8\. Important Interview Questions
+
+* What is the Collections Framework?
+
+* Difference between Array and ArrayList?
+
+* Difference between ArrayList and LinkedList?
+
+* Difference between List and Set?
+
+* Why does HashSet not allow duplicates?
+
+* Difference between HashSet and TreeSet?
+
+* What is HashMap?
+
+* Difference between HashMap and Hashtable?
+
+* Difference between HashMap and LinkedHashMap?
+
+* Can HashMap contain null keys?
+
+* Can we store duplicate values in a Map?
+
+* What is the difference between Collection and Collections?
+
+Remember:
+
+* `Collection` is an interface.
+
+* `Collections` is a utility class containing methods such as `sort()`, `reverse()` and `shuffle()`.
+
+### 9\. Quick Interview Practice
+
+1. Which collection allows duplicate elements?
+
+HashSet
+
+ArrayList
+
+TreeSet
+
+2. Which collection stores unique sorted elements?
+
+HashSet
+
+LinkedHashSet
+
+TreeSet
+
+3. Which Map maintains insertion order?
+
+HashMap
+
+LinkedHashMap
+
+TreeMap
+
+4. Which data structure generally follows FIFO?
+
+Stack
+
+Queue
+
+Set
+
+Submit answers
+
+Next topic: Java Collections – Iterator, ListIterator, Comparable and Comparator.
