@@ -7916,3 +7916,252 @@ Set
 Submit answers
 
 Next topic: Java Collections – Iterator, ListIterator, Comparable and Comparator.
+
+### 33\. Iterator, ListIterator, Comparable and Comparator in Java
+
+### 1\. Iterator
+
+An Iterator is used to access elements of a collection one by one.
+
+Important methods:
+
+* `hasNext()` – checks whether the next element exists.
+
+* `next()` – returns the next element.
+
+* `remove()` – removes the current element.
+
+Example:
+
+```java
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+
+        ArrayList<Integer> list = new ArrayList<>();
+        list.add(10);
+        list.add(20);
+        list.add(30);
+
+        Iterator<Integer> it = list.iterator();
+
+        while(it.hasNext()) {
+            System.out.println(it.next());
+        }
+    }
+}
+```
+
+Output:
+
+```text
+10
+20
+30
+```
+
+### 2\. ListIterator
+
+A ListIterator is used to traverse List elements in both forward and backward directions.
+
+Important methods:
+
+* `hasNext()` – checks the next element.
+
+* `next()` – moves forward.
+
+* `hasPrevious()` – checks the previous element.
+
+* `previous()` – moves backward.
+
+* `add()` – adds an element.
+
+* `set()` – replaces an element.
+
+* `remove()` – removes an element.
+
+Example:
+
+```java
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+
+        ArrayList<String> list = new ArrayList<>();
+        list.add("Java");
+        list.add("Python");
+        list.add("SQL");
+
+        ListIterator<String> it = list.listIterator();
+
+        System.out.println("Forward:");
+
+        while(it.hasNext()) {
+            System.out.println(it.next());
+        }
+
+        System.out.println("Backward:");
+
+        while(it.hasPrevious()) {
+            System.out.println(it.previous());
+        }
+    }
+}
+```
+
+Output:
+
+```text
+Forward:
+Java
+Python
+SQL
+
+Backward:
+SQL
+Python
+Java
+```
+
+### 3\. Iterator vs ListIterator
+
+| Iterator               | ListIterator                         |
+| ---------------------- | ------------------------------------ |
+| Works with collections | Works only with List                 |
+| Forward traversal      | Forward and backward                 |
+| Has hasNext()          | Has hasNext() and hasPrevious()      |
+| Can remove elements    | Can add, remove and replace elements |
+
+### 4\. Comparable
+
+Comparable is an interface used to define the natural sorting order of objects.
+
+It uses the `compareTo()` method.
+
+Example: Sort students by age
+
+```java
+import java.util.*;
+
+class Student implements Comparable<Student> {
+
+    String name;
+    int age;
+
+    Student(String name, int age) {
+        this.name = name;
+        this.age = age;
+    }
+
+    public int compareTo(Student s) {
+        return Integer.compare(this.age, s.age);
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+
+        ArrayList<Student> list = new ArrayList<>();
+
+        list.add(new Student("Ravi", 22));
+        list.add(new Student("Anu", 20));
+        list.add(new Student("Kiran", 21));
+
+        Collections.sort(list);
+
+        for(Student s : list) {
+            System.out.println(s.name + " " + s.age);
+        }
+    }
+}
+```
+
+Output:
+
+```text
+Anu 20
+Kiran 21
+Ravi 22
+```
+
+### 5\. Comparator
+
+Comparator is an interface used to define custom sorting logic.
+
+It uses the `compare()` method.
+
+Example: Sort students by name
+
+```java
+import java.util.*;
+
+class Student {
+    String name;
+    int age;
+
+    Student(String name, int age) {
+        this.name = name;
+        this.age = age;
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+
+        ArrayList<Student> list = new ArrayList<>();
+
+        list.add(new Student("Ravi", 22));
+        list.add(new Student("Anu", 20));
+        list.add(new Student("Kiran", 21));
+
+        Comparator<Student> byName =
+            (a, b) -> a.name.compareTo(b.name);
+
+        list.sort(byName);
+
+        for(Student s : list) {
+            System.out.println(s.name);
+        }
+    }
+}
+```
+
+Output:
+
+```text
+Anu
+Kiran
+Ravi
+```
+
+### 6\. Comparable vs Comparator
+
+| Comparable                            | Comparator                      |
+| ------------------------------------- | ------------------------------- |
+| Natural sorting                       | Custom sorting                  |
+| Uses compareTo()                      | Uses compare()                  |
+| Present in java.lang                  | Present in java.util            |
+| Implemented by the class being sorted | Can be defined separately       |
+| Usually one natural order             | Multiple sorting rules possible |
+
+### Important interview questions
+
+* What is Iterator in Java?
+
+* Difference between Iterator and ListIterator?
+
+* Can Iterator traverse backward? No.
+
+* What is Comparable?
+
+* What is Comparator?
+
+* Difference between `compareTo()` and `compare()`?
+
+* Which method is used for natural sorting? compareTo().
+
+* Can we sort objects using Comparator? Yes.
+
+Next topic: Wrapper Classes and Autoboxing/Unboxing in Java.
