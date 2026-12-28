@@ -8165,3 +8165,185 @@ Ravi
 * Can we sort objects using Comparator? Yes.
 
 Next topic: Wrapper Classes and Autoboxing/Unboxing in Java.
+
+### 34\. Wrapper Classes in Java
+
+### 1\. What is a Wrapper Class?
+
+A Wrapper Class is a class that converts primitive data types into objects.
+
+Java has 8 primitive data types, and each has a corresponding wrapper class.
+
+### 2\. Primitive Types and Wrapper Classes
+
+| Primitive type | Wrapper class |
+| -------------- | ------------- |
+| byte           | Byte          |
+| short          | Short         |
+| int            | Integer       |
+| long           | Long          |
+| float          | Float         |
+| double         | Double        |
+| char           | Character     |
+| boolean        | Boolean       |
+
+### 3\. Why do we use Wrapper Classes?
+
+* To convert primitive values into objects.
+
+* Collections work with objects, not primitive types.
+
+* They provide useful methods for conversion and comparison.
+
+* They support autoboxing and unboxing.
+
+### 4\. Boxing
+
+Boxing means converting a primitive value into its corresponding wrapper object.
+
+```java
+class Main {
+    public static void main(String[] args) {
+
+        int a = 10;
+
+        Integer obj = Integer.valueOf(a);
+
+        System.out.println(obj);
+    }
+}
+```
+
+Output:
+
+```text
+10
+```
+
+### 5\. Unboxing
+
+Unboxing means converting a wrapper object into a primitive value.
+
+```java
+class Main {
+    public static void main(String[] args) {
+
+        Integer obj = Integer.valueOf(20);
+
+        int a = obj.intValue();
+
+        System.out.println(a);
+    }
+}
+```
+
+Output:
+
+```text
+20
+```
+
+### 6\. Autoboxing
+
+Autoboxing means automatic conversion of a primitive value into a wrapper object by Java.
+
+```java
+class Main {
+    public static void main(String[] args) {
+
+        int a = 10;
+
+        Integer obj = a;
+
+        System.out.println(obj);
+    }
+}
+```
+
+Output:
+
+```text
+10
+```
+
+### 7\. Unboxing
+
+Unboxing means automatic conversion of a wrapper object into a primitive value.
+
+```java
+class Main {
+    public static void main(String[] args) {
+
+        Integer obj = 30;
+
+        int a = obj;
+
+        System.out.println(a);
+    }
+}
+```
+
+Output:
+
+```text
+30
+```
+
+### 8\. Wrapper Class Methods
+
+| Method                 | Purpose                                    |
+| ---------------------- | ------------------------------------------ |
+| Integer.parseInt()     | Converts String into int                   |
+| Integer.valueOf()      | Converts String or int into Integer object |
+| Double.parseDouble()   | Converts String into double                |
+| Boolean.parseBoolean() | Converts String into boolean               |
+| Character.isDigit()    | Checks whether a character is a digit      |
+| Character.isLetter()   | Checks whether a character is a letter     |
+
+Example: String to int
+
+```java
+class Main {
+    public static void main(String[] args) {
+
+        String s = "100";
+
+        int num = Integer.parseInt(s);
+
+        System.out.println(num + 20);
+    }
+}
+```
+
+Output:
+
+```text
+120
+```
+
+### 9\. Difference between Primitive and Wrapper Class
+
+| Primitive            | Wrapper                      |
+| -------------------- | ---------------------------- |
+| Stores simple values | Represents values as objects |
+| Cannot be null       | Can be null                  |
+| Example: int         | Example: Integer             |
+| Not an object        | Object                       |
+
+### Important interview questions
+
+* What is a Wrapper Class?
+
+* How many primitive data types are there in Java? 8
+
+* What is boxing?
+
+* What is unboxing?
+
+* What is autoboxing?
+
+* Difference between `parseInt()` and `valueOf()`?
+
+* Can a wrapper object contain null? Yes.
+
+Next topic: Generics in Java.
