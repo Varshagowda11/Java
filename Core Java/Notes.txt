@@ -8347,3 +8347,240 @@ Output:
 * Can a wrapper object contain null? Yes.
 
 Next topic: Generics in Java.
+
+### 35\. Generics in Java
+
+### 1\. What are Generics?
+
+Generics allow us to write classes, interfaces and methods that work with different data types while maintaining type safety.
+
+In simple words, Generics allow us to specify which type of data a class or method can handle.
+
+We use angle brackets `<>`.
+
+### 2\. Why do we use Generics?
+
+* Provides type safety.
+
+* Avoids unnecessary type casting.
+
+* Reduces runtime errors.
+
+* Allows reusable code.
+
+### 3\. Without Generics
+
+```java
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+
+        ArrayList list = new ArrayList();
+
+        list.add(10);
+        list.add("Java");
+
+        String s = (String) list.get(0);
+
+        System.out.println(s);
+    }
+}
+```
+
+Output:
+
+```text
+ClassCastException
+```
+
+Why? Because the first element is an Integer, but we are trying to convert it into a String.
+
+### 4\. With Generics
+
+```java
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+
+        ArrayList<Integer> list = new ArrayList<>();
+
+        list.add(10);
+        list.add(20);
+        list.add(30);
+
+        for(Integer num : list) {
+            System.out.println(num);
+        }
+    }
+}
+```
+
+Output:
+
+```text
+10
+20
+30
+```
+
+Here, `Integer` specifies that the ArrayList accepts only Integer values.
+
+### 5\. Generic Class
+
+A generic class can work with different data types.
+
+Example:
+
+```java
+class Student<T> {
+
+    T data;
+
+    Student(T data) {
+        this.data = data;
+    }
+
+    void display() {
+        System.out.println(data);
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+
+        Student<Integer> s1 = new Student<>(100);
+        Student<String> s2 = new Student<>("Java");
+
+        s1.display();
+        s2.display();
+    }
+}
+```
+
+Output:
+
+```text
+100
+Java
+```
+
+Explanation:
+
+* `T` is a type parameter.
+
+* `Student<Integer>` stores Integer data.
+
+* `Student<String>` stores String data.
+
+* The same class works with different types.
+
+### 6\. Generic Method
+
+A generic method can accept different data types.
+
+```java
+class Main {
+
+    public static <T> void display(T data) {
+        System.out.println(data);
+    }
+
+    public static void main(String[] args) {
+
+        display(100);
+        display("Java");
+        display(10.5);
+    }
+}
+```
+
+Output:
+
+```text
+100
+Java
+10.5
+```
+
+### 7\. Multiple Type Parameters
+
+We can use more than one type parameter.
+
+```java
+class Demo<K, V> {
+
+    K key;
+    V value;
+
+    Demo(K key, V value) {
+        this.key = key;
+        this.value = value;
+    }
+
+    void display() {
+        System.out.println(key + " " + value);
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+
+        Demo<Integer, String> obj =
+            new Demo<>(1, "Java");
+
+        obj.display();
+    }
+}
+```
+
+Output:
+
+```text
+1 Java
+```
+
+### 8\. Important Generic Symbols
+
+| Symbol | Meaning |
+| ------ | ------- |
+| T      | Type    |
+| E      | Element |
+| K      | Key     |
+| V      | Value   |
+| N      | Number  |
+
+These are naming conventions, not compulsory keywords.
+
+### 9\. Important Rules
+
+* Generics work with reference types, not primitive types.
+
+* Use `Integer` instead of `int`.
+
+* Generics provide compile-time type safety.
+
+* We can create generic classes and methods.
+
+* Java does not allow `new T()` directly.
+
+### Important Interview Questions
+
+* What are Generics in Java?
+
+* Why do we use Generics?
+
+* What is a generic class?
+
+* What is a generic method?
+
+* What does `T` represent?
+
+* Can we use primitive types in Generics? No.
+
+* Which feature provides type safety? Generics.
+
+* What is the advantage of Generics over normal collections? They reduce type casting and prevent incompatible types from being added.
+
+Next topic: Multithreading in Java – Thread, Runnable, Thread Life Cycle and Synchronization.
