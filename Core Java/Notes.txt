@@ -8579,6 +8579,290 @@ These are naming conventions, not compulsory keywords.
 
 * Can we use primitive types in Generics? No.
 
+### 36\. Multithreading in Java
+
+### 1\. What is Multithreading?
+
+Multithreading is a process of executing multiple threads simultaneously within a single program.
+
+A thread is a small unit of execution.
+
+In simple words, multithreading allows a program to perform multiple tasks concurrently.
+
+Example:
+
+* Playing music.
+
+* Downloading a file.
+
+* Browsing the internet.
+
+These tasks can run concurrently.
+
+### 2\. What is a Thread?
+
+A Thread is an independent path of execution within a program.
+
+Every Java program starts with at least one thread called the Main Thread.
+
+### 3\. Advantages of Multithreading
+
+* Improves application responsiveness.
+
+* Allows multiple tasks to run concurrently.
+
+* Better utilization of CPU resources.
+
+* Useful for background operations.
+
+* Can improve application performance.
+
+### 4\. Ways to Create a Thread
+
+There are two common ways:
+
+* By extending the `Thread` class.
+
+* By implementing the `Runnable` interface.
+
+### 5\. Creating Thread by Extending Thread Class
+
+Example:
+
+```java
+class MyThread extends Thread {
+
+    public void run() {
+        System.out.println("Thread is running");
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+
+        MyThread t1 = new MyThread();
+
+        t1.start();
+    }
+}
+```
+
+Output:
+
+```text
+Thread is running
+```
+
+Explanation:
+
+* `extends Thread` – inherits the Thread class.
+
+* `run()` – contains the task to execute.
+
+* `start()` – starts a new thread and invokes `run()` on it.
+
+### 6\. Creating Thread by Implementing Runnable Interface
+
+Example:
+
+```java
+class MyThread implements Runnable {
+
+    public void run() {
+        System.out.println("Runnable thread is running");
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+
+        MyThread obj = new MyThread();
+
+        Thread t1 = new Thread(obj);
+
+        t1.start();
+    }
+}
+```
+
+Output:
+
+```text
+Runnable thread is running
+```
+
+Explanation:
+
+* `implements Runnable` – implements the Runnable interface.
+
+* `run()` – defines the task.
+
+* `new Thread(obj)` – creates a Thread using the Runnable object.
+
+* `start()` – starts the thread.
+
+### 7\. Thread Class vs Runnable Interface
+
+| Thread Class                                 | Runnable Interface            |
+| -------------------------------------------- | ----------------------------- |
+| Uses extends Thread                          | Uses implements Runnable      |
+| Cannot extend another class at the same time | Can extend another class      |
+| Task and thread are combined                 | Task and thread are separated |
+| Less flexible                                | More flexible                 |
+
+Interview tip: Implementing Runnable is generally preferred because Java supports extending only one class.
+
+### 8\. Important Thread Methods
+
+| Method          | Purpose                                |
+| --------------- | -------------------------------------- |
+| start()         | Starts a new thread                    |
+| run()           | Contains thread execution code         |
+| sleep()         | Pauses the current thread temporarily  |
+| join()          | Waits for another thread to finish     |
+| isAlive()       | Checks whether a thread is alive       |
+| getName()       | Returns thread name                    |
+| setName()       | Sets thread name                       |
+| currentThread() | Returns the currently executing thread |
+
+Example using sleep():
+
+```java
+class Main {
+    public static void main(String[] args) {
+
+        for(int i = 1; i <= 3; i++) {
+
+            System.out.println(i);
+
+            try {
+                Thread.sleep(1000);
+            }
+            catch(InterruptedException e) {
+                System.out.println(e);
+            }
+        }
+    }
+}
+```
+
+Output:
+
+```text
+1
+2
+3
+```
+
+Each number is printed with approximately a one-second pause.
+
+### 9\. Thread Life Cycle
+
+A Java thread has these states:
+
+NEW
+
+Thread object created
+
+start()
+
+RUNNABLE
+
+Ready or running
+
+Waiting, sleeping or blocked when applicable
+
+WAITING / TIMED_WAITING / BLOCKED
+
+Temporarily not running
+
+TERMINATED
+
+Thread execution completed
+
+Java officially defines six thread states: NEW, RUNNABLE, BLOCKED, WAITING, TIMED_WAITING and TERMINATED.
+
+### 10\. What is Synchronization?
+
+Synchronization is a mechanism used to control access to shared resources by multiple threads.
+
+It prevents multiple threads from modifying shared data at the same time in an unsafe way.
+
+Example:
+
+```java
+class Demo {
+
+    synchronized void display() {
+
+        for(int i = 1; i <= 3; i++) {
+            System.out.println(i);
+        }
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+
+        Demo obj = new Demo();
+
+        Thread t1 = new Thread(() -> obj.display());
+        Thread t2 = new Thread(() -> obj.display());
+
+        t1.start();
+        t2.start();
+    }
+}
+```
+
+Here, `synchronized` ensures that only one thread at a time executes the synchronized method on the same object.
+
+### 11\. What is Deadlock?
+
+Deadlock occurs when two or more threads wait indefinitely for resources held by each other.
+
+Example:
+
+* Thread 1 holds Resource A and waits for Resource B.
+
+* Thread 2 holds Resource B and waits for Resource A.
+
+* Neither can proceed.
+
+### Important Interview Questions
+
+* What is multithreading?
+
+* What is a thread?
+
+* What are the two ways to create threads?
+
+* Difference between Thread and Runnable?
+
+* Difference between `start()` and `run()`?
+
+* What is synchronization?
+
+* What is deadlock?
+
+* What is the thread life cycle?
+
+* What is the purpose of `sleep()`?
+
+* What is the purpose of `join()`?
+
+Remember these four important concepts:
+
+* Thread – independent execution path.
+
+* Multithreading – multiple threads executing concurrently.
+
+* Synchronization – controls access to shared resources.
+
+* Deadlock – threads waiting indefinitely for each other's resources.
+
+Next topic: Java Synchronization, Inter-thread Communication and Executor Framework.
+
 * Which feature provides type safety? Generics.
 
 * What is the advantage of Generics over normal collections? They reduce type casting and prevent incompatible types from being added.
