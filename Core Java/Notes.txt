@@ -8868,3 +8868,297 @@ Next topic: Java Synchronization, Inter-thread Communication and Executor Framew
 * What is the advantage of Generics over normal collections? They reduce type casting and prevent incompatible types from being added.
 
 Next topic: Multithreading in Java – Thread, Runnable, Thread Life Cycle and Synchronization.
+
+### 37\. Java Synchronization, Inter-thread Communication and Executor Framework
+
+### 1\. What is Synchronization?
+
+Synchronization is a mechanism in Java that controls access to shared resources when multiple threads are executing.
+
+It prevents multiple threads from modifying shared data at the same time in an unsafe way.
+
+Example:
+
+```java
+class Bank {
+    int balance = 1000;
+
+    synchronized void withdraw(int amount) {
+        if(balance >= amount) {
+            balance = balance - amount;
+            System.out.println("Remaining balance: " + balance);
+        }
+        else {
+            System.out.println("Insufficient balance");
+        }
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+
+        Bank b = new Bank();
+
+        Thread t1 = new Thread(() -> b.withdraw(500));
+        Thread t2 = new Thread(() -> b.withdraw(700));
+
+        t1.start();
+        t2.start();
+    }
+}
+```
+
+Possible output:
+
+```text
+Remaining balance: 500
+Insufficient balance
+```
+
+The order can vary, but synchronization ensures that the balance check and update happen safely for this shared object.
+
+### 2\. Types of Synchronization
+
+There are two commonly discussed forms:
+
+A. Synchronized Method
+
+The entire synchronized method is locked for the same object.
+
+```java
+synchronized void display() {
+    System.out.println("Hello Java");
+}
+```
+
+B. Synchronized Block
+
+Only a specific section of code is locked.
+
+```java
+void display() {
+
+    synchronized(this) {
+        System.out.println("Hello Java");
+    }
+}
+```
+
+### 3\. What is Inter-thread Communication?
+
+Inter-thread communication allows threads to communicate with each other while coordinating their work.
+
+Java provides three important methods:
+
+| Method      | Purpose                       |
+| ----------- | ----------------------------- |
+| wait()      | Makes the current thread wait |
+| notify()    | Wakes up one waiting thread   |
+| notifyAll() | Wakes up all waiting threads  |
+
+These methods belong to the `Object` class.
+
+Example:
+
+```java
+class Demo {
+
+    synchronized void display() {
+
+        System.out.println("Waiting...");
+
+        try {
+            wait();
+        }
+        catch(InterruptedException e) {
+            System.out.println(e);
+        }
+
+        System.out.println("Thread resumed");
+    }
+
+    synchronized void wakeUp() {
+        notify();
+    }
+}
+
+class Main {
+    public static void main(String[] args) throws InterruptedException {
+
+        Demo obj = new Demo();
+
+        Thread t1 = new Thread(() -> obj.display());
+
+        t1.start();
+
+        Thread.sleep(1000);
+
+        synchronized(obj) {
+            obj.wakeUp();
+        }
+    }
+}
+```
+
+Possible output:
+
+```text
+Waiting...
+Thread resumed
+```
+
+Important points:
+
+* `wait()` releases the object's monitor lock.
+
+* `notify()` wakes one waiting thread, but that thread must reacquire the lock before continuing.
+
+* These methods must be called while holding the object's monitor lock, usually inside a synchronized method or block.
+
+### 4\. Difference between sleep() and wait()
+
+| sleep()                             | wait()                                      |
+| ----------------------------------- | ------------------------------------------- |
+| Belongs to Thread class             | Belongs to Object class                     |
+| Pauses the current thread           | Waits for notification or another condition |
+| Does not release held monitor locks | Releases the monitor lock of the object     |
+| Does not require synchronized block | Must hold the object's monitor lock         |
+
+### 5\. What is Executor Framework?
+
+The Executor Framework is a Java feature used to manage and execute multiple tasks using thread pools.
+
+Instead of manually creating a new thread for every task, we can reuse existing threads.
+
+It belongs to the `java.util.concurrent` package.
+
+Advantages:
+
+* Efficient thread management.
+
+* Reuses existing threads.
+
+* Reduces the cost of creating threads repeatedly.
+
+* Makes handling multiple tasks easier.
+
+### 6\. What is ExecutorService?
+
+`ExecutorService` is an interface that manages thread execution and task submission.
+
+Example:
+
+```java
+import java.util.concurrent.*;
+
+class Main {
+    public static void main(String[] args) {
+
+        ExecutorService service =
+            Executors.newFixedThreadPool(2);
+
+        service.execute(() ->
+            System.out.println("Task 1"));
+
+        service.execute(() ->
+            System.out.println("Task 2"));
+
+        service.shutdown();
+    }
+}
+```
+
+Possible output:
+
+```text
+Task 1
+Task 2
+```
+
+Explanation:
+
+* `newFixedThreadPool(2)` creates a pool with two worker threads.
+
+* `execute()` submits tasks for execution.
+
+* `shutdown()` stops accepting new tasks and allows submitted tasks to finish.
+
+### 7\. Important Executor Framework Methods
+
+| Method         | Purpose                                                      |
+| -------------- | ------------------------------------------------------------ |
+| execute()      | Executes a Runnable task                                     |
+| submit()       | Submits a task and returns a Future                          |
+| shutdown()     | Stops accepting new tasks                                    |
+| shutdownNow()  | Attempts to stop running tasks and returns tasks not started |
+| isShutdown()   | Checks whether shutdown has started                          |
+| isTerminated() | Checks whether all tasks have completed after shutdown       |
+
+### 8\. What is Callable and Future?
+
+Callable: Similar to Runnable, but it can return a result and throw checked exceptions.
+
+Future: Represents the result of an asynchronous task.
+
+Example:
+
+```java
+import java.util.concurrent.*;
+
+class Main {
+    public static void main(String[] args) throws Exception {
+
+        ExecutorService service =
+            Executors.newSingleThreadExecutor();
+
+        Callable<Integer> task = () -> 10 + 20;
+
+        Future<Integer> result = service.submit(task);
+
+        System.out.println(result.get());
+
+        service.shutdown();
+    }
+}
+```
+
+Output:
+
+```text
+30
+```
+
+Here, `get()` waits for the result if the task has not finished yet.
+
+### 9\. Runnable vs Callable
+
+| Runnable                                                    | Callable                                  |
+| ----------------------------------------------------------- | ----------------------------------------- |
+| Uses run()                                                  | Uses call()                               |
+| Does not return a result                                    | Can return a result                       |
+| Cannot declare checked exceptions from its method signature | Can throw checked exceptions              |
+| Can be used with Thread                                     | Usually submitted through ExecutorService |
+
+### Important Interview Questions
+
+* What is synchronization?
+
+* What is a synchronized block?
+
+* What is inter-thread communication?
+
+* Difference between `wait()` and `sleep()`?
+
+* Difference between `notify()` and `notifyAll()`?
+
+* What is Executor Framework?
+
+* What is a thread pool?
+
+* Difference between `execute()` and `submit()`?
+
+* What is Callable?
+
+* What is Future?
+
+Next topic: Java File Handling – File, FileReader, FileWriter, BufferedReader and BufferedWriter.
